@@ -17,7 +17,7 @@ export const me = {
   whatsapp: '923150486815', // digits with country code, no plus
   clinic: '', // clinic name; while empty the site says "my clinic in Lahore"
   address: ['[Building and street]', '[Area], Lahore'],
-  logoPhoto: 'maria-logo.jpg', // small square photo beside the name
+  logoPhoto: 'maria-profile.jpg', // small square photo beside the name
   aboutPhoto: 'maria-portrait.jpg', // a file in /public
   onlineFee: '[online fee]',
   clinicFee: '[clinic fee]',
