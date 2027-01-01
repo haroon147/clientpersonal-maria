@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { ArrowRight, Check, Play, Plus } from 'lucide-react'
-import { articles, credentials, faqs, hours, isSet, me, milestones, onlineCities, reviews, services, steps, videos, yearsOfExperience } from './content.js'
+import { activities, articles, credentials, faqs, hours, isSet, me, milestones, onlineCities, recognition, reviews, services, steps, videos, yearsOfExperience } from './content.js'
 import { clinic, ContactButtons, Photo, Reveal, SocialLinks, Stock, waHref } from './ui.jsx'
 
 const field = 'mt-1.5 w-full rounded-xl border border-line bg-mist px-4 text-base text-ink'
@@ -131,6 +131,37 @@ function Milestones() {
   )
 }
 
+// Widths follow each photo's shape, so photos in a row end up the same height.
+const shapes = { tall: ['aspect-[4/5]', 'md:flex-[0.8]'], wide: ['aspect-[3/2]', 'md:flex-[1.5]'], poster: ['aspect-[9/5]', 'md:flex-[1.8]'] }
+
+function Activities() {
+  return (
+    <Section id="activities" className="bg-mist">
+      <h2>Beyond the clinic</h2>
+      {activities.map((a) => (
+        <article key={a.title} className="mt-12 md:mt-16">
+          <div className="grid gap-x-16 gap-y-4 lg:grid-cols-2">
+            <h3 className="text-[28px] font-bold md:text-[34px]">{a.title}</h3>
+            <p className="text-[17px]">{a.text}</p>
+          </div>
+          <div className="mt-8 flex flex-col gap-6 md:flex-row">
+            {a.photos.map((p) => (
+              <figure key={p.file} className={`min-w-0 ${shapes[p.shape][1]}`}>
+                <Photo src={`activities/${p.file}`} alt={p.alt} lazy className={`bubble w-full object-top ${shapes[p.shape][0]}`} />
+                <figcaption className="mt-3 text-[15px]">{p.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </article>
+      ))}
+      <figure className="mt-16 border-t border-line pt-12">
+        <blockquote className="max-w-[30em] font-display text-2xl leading-snug font-bold text-brand md:text-[32px]">“{recognition.text}”</blockquote>
+        <figcaption className="mt-5"><b className="text-brand">{recognition.source}</b><span className="block text-[15px]">{recognition.note}</span></figcaption>
+      </figure>
+    </Section>
+  )
+}
+
 function Review({ review: r, large, className }) {
   return (
     <figure className={className}>
@@ -199,6 +230,8 @@ export default function Home() {
           {!me.aboutPhoto && <Credentials />}
         </div>
       </Section>
+
+      <Activities />
 
       <Reviews />
 

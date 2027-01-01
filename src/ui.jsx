@@ -43,7 +43,7 @@ export const SocialLinks = ({ className = '' }) => social.length > 0 && (
   </p>
 )
 
-export const Photo = ({ src, alt, className = '' }) => <img src={base + src} alt={alt} className={`object-cover ${className}`} />
+export const Photo = ({ src, alt, lazy, className = '' }) => <img src={base + src} alt={alt} loading={lazy ? 'lazy' : 'eager'} className={`object-cover ${className}`} />
 
 // Public-domain (CC0) photos in /public/photos. The people shown are models.
 const stockAlt = {

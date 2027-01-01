@@ -43,6 +43,35 @@ export const credentials = [
   ['Professional memberships', 'Australia and New Zealand: 19165. American Association: C2405069695. Pakistan Association: 197.'],
 ]
 
+// Conferences, television and other professional activities. Photos live in
+// /public/activities; shape is 'tall' (4:5), 'wide' (3:2)
+// or 'poster' (9:5).
+export const activities = [
+  {
+    title: 'Speaking at an international conference in Malaysia',
+    text: 'In June 2025 I was an oral presenter at the 2nd Malaysian International Integrative Healthcare Conference, organised by the University of Cyberjaya. My talk was “Assessment of Gastrointestinal, Sleep Problems, and their Impact on Quality of Life of Rural Populations in Tertiary Care Hospitals in Lahore”.',
+    photos: [
+      { file: 'conference-talk.jpg', shape: 'tall', alt: 'Maria Ishtiaq holding a microphone and presenting slides in a lecture hall', caption: 'Presenting the research' },
+      { file: 'conference-certificate.jpg', shape: 'tall', alt: 'Maria Ishtiaq receiving a certificate of appreciation at the conference', caption: 'Receiving the certificate of appreciation' },
+      { file: 'conference-poster.jpg', shape: 'poster', alt: 'Conference poster naming Ms. Maria Ishtiaq as an oral presenter', caption: 'The conference announcement' },
+    ],
+  },
+  {
+    title: 'On television with Juggun Kazim',
+    text: 'I joined Juggun Kazim’s show as a guest.',
+    photos: [
+      { file: 'tv-group.jpg', shape: 'wide', alt: 'Maria Ishtiaq, second from left, with the host and other guests on the television set', caption: 'With the host and fellow guests' },
+      { file: 'tv-studio.jpg', shape: 'tall', alt: 'Maria Ishtiaq with the show’s host in the studio', caption: 'In the studio' },
+    ],
+  },
+]
+
+export const recognition = {
+  text: 'Her dedication and global recognition stand as a true inspiration for our current students and an inspiration for the psychologists of tomorrow.',
+  source: 'Lahore School of Behavioural Sciences, University of Lahore',
+  note: 'From a post about Maria as an MS Clinical Psychology graduate, 2016–2019',
+}
+
 // Real reviews, in the clients' own words. Leave text empty for a rating with
 // no comment. The first review with text is shown large.
 export const reviews = [

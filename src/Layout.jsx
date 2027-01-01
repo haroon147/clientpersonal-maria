@@ -7,6 +7,7 @@ const nav = [
   ['Services', null],
   ['Milestones', '#milestones'],
   ['About', '#about'],
+  ['Activities', '#activities'],
   ['Reviews', '#reviews'],
   ['Articles', '#blog'],
   ['Questions', '#faq'],
@@ -149,7 +150,7 @@ function Footer() {
         <div>
           <FootHead>Find your way</FootHead>
           <ul className="space-y-2.5">
-            {[['Book a visit', '#book'], ['Speech milestones', '#milestones'], ['About Maria', '#about'], ['Client reviews', '#reviews'], ['Articles', '#blog'], ['Questions', '#faq']].map(([l, h]) => <li key={h}><a className="hover:underline" href={h}>{l}</a></li>)}
+            {[['Book a visit', '#book'], ['Speech milestones', '#milestones'], ['About Maria', '#about'], ['Conferences and TV', '#activities'], ['Client reviews', '#reviews'], ['Articles', '#blog'], ['Questions', '#faq']].map(([l, h]) => <li key={h}><a className="hover:underline" href={h}>{l}</a></li>)}
           </ul>
         </div>
       </div>
