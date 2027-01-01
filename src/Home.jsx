@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, BadgeCheck, Check, ChevronLeft, ChevronRight, Play, Plus, Star } from 'lucide-react'
-import { activities, adultServices, articles, childServices, credentials, faqs, hours, isSet, marham, me, milestones, onlineCities, recognition, reviews, steps, videos, yearsOfExperience } from './content.js'
-import { clinic, ContactButtons, Photo, Reveal, SocialLinks, Stock, waHref } from './ui.jsx'
+import { activities, adultServices, articles, childServices, credentials, faqs, isSet, locations, marham, me, milestones, onlineCities, recognition, reviews, steps, videos, yearsOfExperience } from './content.js'
+import { ContactButtons, Photo, Reveal, SocialLinks, Stock, waHref } from './ui.jsx'
 
 const field = 'mt-1.5 w-full rounded-xl border border-line bg-mist px-4 text-base text-ink'
 
@@ -40,8 +40,8 @@ function BookingForm() {
         <Field label="Phone Number" name="phone" type="tel" autoComplete="tel" />
         <Field label="City" name="city" autoComplete="address-level2" />
         <label className="block text-[15px] font-semibold">
-          Type of Session
-          <select name="session" className={`${field} h-[54px]`}><option>In Clinic</option><option>Online</option><option>Not Sure Yet</option></select>
+          Where Would You Like to Be Seen?
+          <select name="session" className={`${field} h-[54px]`}><option>Not Sure Yet</option>{locations.map((l) => <option key={l.name}>{l.name}</option>)}</select>
         </label>
         <label className="block text-[15px] font-semibold sm:col-span-2">
           Who Is the Session For?
@@ -70,7 +70,7 @@ function Hero() {
       <div className="wrap grid items-center gap-12 pt-10 pb-20 md:pt-16 md:pb-28 lg:grid-cols-[1.08fr_1fr]">
         <div>
           <h1 className="text-[clamp(46px,7.2vw,100px)] leading-[.95]! font-extrabold tracking-[-.035em]">Every Child Has Something to Say.</h1>
-          <p className="mt-8 max-w-[34em] text-lg md:text-xl">{me.fullName} is a speech therapist in {me.city}, trained in both speech therapy and clinical psychology. Help with talking, understanding and behaviour, for children and adults.</p>
+          <p className="mt-8 max-w-[34em] text-lg md:text-xl">{me.fullName} is a speech therapist in {me.city} with {yearsOfExperience} years of experience, trained in both speech therapy and clinical psychology. Help with talking, understanding and behaviour, for children and adults.</p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a href="#book" className="rounded-full bg-brand px-8 py-4 text-lg font-bold text-white hover:bg-brand-hover">Book a First Visit</a>
             <a href="#milestones" className="link text-lg font-semibold">Check Speech Milestones</a>
@@ -124,6 +124,33 @@ function Adults() {
         <a href="#book" className="rounded-full bg-brand px-8 py-4 text-lg font-bold text-white hover:bg-brand-hover">Book an Adult Consultation</a>
         <p className="max-w-[36em] font-semibold text-brand">Sudden trouble speaking can be a sign of a stroke. Go to the nearest hospital straight away.</p>
       </div>
+    </Section>
+  )
+}
+
+function Locations() {
+  // Choose this place in the booking form, which the link then opens.
+  const choose = (name) => { document.querySelector('#book [name=session]').value = name }
+  return (
+    <Section id="locations" className="on-dark bg-brand">
+      <h2>Where to See Me</h2>
+      <ul className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {locations.map((l) => (
+          <li key={l.name} className="bubble flex flex-col bg-white p-7 text-ink">
+            <h3 className="text-2xl font-bold text-brand!">{l.name}</h3>
+            <p className="mt-1.5">{l.area}</p>
+            <dl className="mt-5 space-y-2">
+              {l.times.map(([d, h]) => <div key={h}><dt className="font-bold">{d}</dt><dd>{h}</dd></div>)}
+            </dl>
+            <p className="mt-auto pt-6 font-display text-3xl font-extrabold text-brand">{l.fee}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a href="#book" onClick={() => choose(l.name)} aria-label={`Book: ${l.name}`} className="rounded-full bg-accent px-6 py-2.5 font-bold text-brand hover:bg-accent-hover">Book</a>
+              {!l.online && <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.name}, ${l.area}`)}`} target="_blank" rel="noopener" aria-label={`Map: ${l.name}`} className="link font-semibold text-brand!">Open Map</a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-8 text-[17px]">Timings and fees can change, so please confirm by phone or WhatsApp before you travel.</p>
     </Section>
   )
 }
@@ -306,8 +333,6 @@ function Video({ id, title, poster, className = 'aspect-video' }) {
 
 export default function Home() {
   const realVideos = videos.filter((v) => isSet(v.id))
-  const openHours = hours.filter(([, h]) => isSet(h))
-  const hasHours = openHours.some(([, h]) => h !== 'Closed')
   const [lead, ...rest] = articles
   return (
     <>
@@ -383,12 +408,13 @@ export default function Home() {
         <div className="px-4 py-16 md:px-12 md:py-24 lg:max-w-[660px] lg:px-20">
           <h2>In {me.city}, or From Your Sofa</h2>
           <h3 className="mt-9 text-2xl font-bold">In Clinic</h3>
-          <p className="mt-2 text-[17px]">Face to face at {clinic}. Best for very young children, hands-on play, and anyone who finds screens difficult.</p>
+          <p className="mt-2 text-[17px]">Face to face at three places in {me.city}. Best for very young children, hands-on play, and anyone who finds screens difficult.</p>
           <h3 className="mt-7 text-2xl font-bold">Online</h3>
           <p className="mt-2 text-[17px]">By video from home. Best for parent coaching, older children, adults and families abroad. Available in {onlineCities.slice(0, -1).join(', ')}, {onlineCities.at(-1)} and anywhere else with a good connection.</p>
-          {isSet(me.onlineFee) && isSet(me.clinicFee) && <p className="mt-7 text-[17px] font-semibold">Online {me.onlineFee}. In Clinic {me.clinicFee}.</p>}
         </div>
       </section>
+
+      <Locations />
 
       {realVideos.length > 0 && (
         <Section><h2>Watch and Learn</h2><div className="mt-10 grid gap-8 md:grid-cols-2">{realVideos.map((v) => <Video key={v.id} {...v} />)}</div></Section>
@@ -433,7 +459,6 @@ export default function Home() {
             <p className="mt-6 max-w-[30em] text-lg">You do not need a diagnosis, a referral or the right words. Write a few lines, or call if that is easier.</p>
             <ContactButtons className="mt-8" />
             <p className="mt-6 text-[17px]">You can also <a className="link font-semibold" href={marham.url} target="_blank" rel="noopener">book through Marham</a>.</p>
-            {hasHours && <dl className="mt-10 space-y-2">{openHours.map(([d, h]) => <div key={d} className="flex gap-4"><dt className="w-44 font-bold">{d}</dt><dd>{h}</dd></div>)}</dl>}
           </div>
           <BookingForm />
         </div>

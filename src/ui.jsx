@@ -7,7 +7,6 @@ const base = import.meta.env.BASE_URL
 export const telHref = me.phone ? `tel:${me.phone.replace(/[^\d+]/g, '')}` : '#book'
 export const waHref = (text) =>
   me.whatsapp ? `https://wa.me/${me.whatsapp.replace(/\D/g, '')}${text ? `?text=${encodeURIComponent(text)}` : ''}` : '#book'
-export const clinic = me.clinic || `my clinic in ${me.city}`
 export const phoneLabel = me.phone || '[Phone number]'
 
 export function Reveal({ as: Tag = 'div', className = '', ...props }) {

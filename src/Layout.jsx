@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ChevronDown, Menu, MessageCircle, Phone, Search, X } from 'lucide-react'
-import { adultServices, articles, childServices, hours, isSet, marham, me, services } from './content.js'
+import { adultServices, articles, childServices, locations, marham, me, services } from './content.js'
 import { Logo, SocialLinks, phoneLabel, telHref, waHref } from './ui.jsx'
 
 const nav = [
@@ -10,7 +10,7 @@ const nav = [
   ['Activities', '#activities'],
   ['Reviews', '#reviews'],
   ['Articles', '#blog'],
-  ['Questions', '#faq'],
+  ['Clinics', '#locations'],
 ]
 
 const serviceGroups = [['For Children', childServices], ['For Adults', adultServices]]
@@ -145,14 +145,13 @@ function Footer() {
         <div>
           <Logo light />
           <p className="mt-5">{me.fullName}<br />{me.title} in {me.city}</p>
-          <p className="my-3.5">{me.clinic && <span className="block">{me.clinic}</span>}{me.address.filter(isSet).map((l) => <span key={l} className="block">{l}</span>)}</p>
+          <div className="mt-3.5" />
           <a href={telHref} className="link block w-fit">{phoneLabel}</a>
           <a href={waHref()} className="link block w-fit">Message on WhatsApp</a>
         </div>
         <div>
-          <FootHead>Sessions</FootHead>
-          {hours.some(([, h]) => isSet(h) && h !== 'Closed') && <dl>{hours.filter(([, h]) => isSet(h)).map(([d, h]) => <div key={d} className="mb-3.5"><dt>{d}</dt><dd>{h}</dd></div>)}</dl>}
-          <p>In clinic in {me.city}, and online across {me.country} and abroad.</p>
+          <FootHead>Where to See Me</FootHead>
+          <ul className="space-y-2.5">{locations.map((l) => <li key={l.name}><a className="hover:underline" href="#locations">{l.name}</a><span className="block text-white/80">{l.area}</span></li>)}</ul>
           <SocialLinks className="mt-6" />
         </div>
         {serviceGroups.map(([title, list]) => (
@@ -164,7 +163,7 @@ function Footer() {
         <div>
           <FootHead>Find Your Way</FootHead>
           <ul className="space-y-2.5">
-            {[['Book a Visit', '#book'], ['Speech Milestones', '#milestones'], ['About Maria', '#about'], ['Conferences and TV', '#activities'], ['Client Reviews', '#reviews'], ['Articles', '#blog'], ['Questions', '#faq']].map(([l, h]) => <li key={h}><a className="hover:underline" href={h}>{l}</a></li>)}
+            {[['Book a Visit', '#book'], ['Speech Milestones', '#milestones'], ['About Maria', '#about'], ['Conferences and TV', '#activities'], ['Client Reviews', '#reviews'], ['Clinics and Fees', '#locations'], ['Articles', '#blog'], ['Questions', '#faq']].map(([l, h]) => <li key={h}><a className="hover:underline" href={h}>{l}</a></li>)}
             <li><a className="hover:underline" href={marham.url} target="_blank" rel="noopener">Marham Profile</a></li>
           </ul>
         </div>

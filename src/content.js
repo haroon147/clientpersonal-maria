@@ -15,12 +15,8 @@ export const me = {
   country: 'Pakistan',
   phone: '0315 0486815',
   whatsapp: '923150486815', // digits with country code, no plus
-  clinic: '', // clinic name; while empty the site says "my clinic in Lahore"
-  address: ['[Building and street]', '[Area], Lahore'],
   logoPhoto: 'maria-profile.jpg', // small square photo beside the name
   aboutPhoto: 'maria-portrait.jpg', // a file in /public
-  onlineFee: '[online fee]',
-  clinicFee: '[clinic fee]',
   // Full links; empty ones are hidden.
   youtube: 'https://www.youtube.com/@mariaishtiaq1051',
   instagram: 'https://www.instagram.com/autismhubpk/',
@@ -28,12 +24,15 @@ export const me = {
   facebook: '',
 }
 
-export const yearsOfExperience = '[X]'
+export const yearsOfExperience = '11'
 
-export const hours = [
-  ['Monday to Friday', '[opening hours]'],
-  ['Saturday', '[opening hours]'],
-  ['Sunday', 'Closed'],
+// Where clients can be seen. Checked against Marham in January 2027: update the
+// timings and fees here whenever they change.
+export const locations = [
+  { name: 'Online', area: 'By video, from anywhere', online: true, fee: 'Rs. 2,500', times: [['Every day', '10 am to 1 pm, and 5 pm to 11 pm']] },
+  { name: 'Masood Hospital', area: 'Garden Town, Lahore', fee: 'Rs. 3,000', times: [['Tue, Thu, Fri', '3:30 pm to 5:30 pm']] },
+  { name: 'Iqraa Medical Complex Ext. Hospital', area: 'Johar Town, Lahore', fee: 'Rs. 3,500', times: [['Saturday', '5 pm to 7 pm']] },
+  { name: 'Second Home Autism Center', area: 'Tulip Extension Block, Lahore', fee: 'Rs. 2,000', times: [['Mon to Sat', '9 am to 3 pm']] },
 ]
 
 export const credentials = [
@@ -253,9 +252,8 @@ export const steps = [
 ]
 
 export const faqs = [
-  ['How much does a session cost?', isSet(me.onlineFee) && isSet(me.clinicFee)
-    ? `An online consultation is ${me.onlineFee} and an in-clinic consultation is ${me.clinicFee}.`
-    : 'Send a message on WhatsApp and you will get the current fees for online and in-clinic sessions before you book.'],
+  ['How much does a session cost?', 'An online consultation is Rs. 2,500. In-clinic consultations are between Rs. 2,000 and Rs. 3,500, depending on the clinic. The fee for each place is listed in the "Where to See Me" section.'],
+  ['Where are the clinics?', 'In Lahore, at Masood Hospital (Garden Town), Iqraa Medical Complex Ext. Hospital (Johar Town) and Second Home Autism Center (Tulip Extension Block). Online sessions are available every day.'],
   ['Do you see adults as well as children?', 'Yes. Adults come for stammering, aphasia, Parkinson’s, slurred speech, articulation and voice difficulties. You can book for yourself or for a family member.'],
   ['At what age should my child see a speech therapist?', 'There is no minimum age for asking. If your child is not using words by 18 months, is not joining words by two, or has lost words they once used, arrange an assessment now. Early advice does no harm, even if your child turns out to be on track.'],
   ['Does speaking two languages cause speech delay?', 'No. Growing up with two or more languages does not cause a speech or language delay. Please keep using the language you are most comfortable in with your child.'],
