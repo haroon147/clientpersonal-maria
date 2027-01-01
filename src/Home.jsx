@@ -36,12 +36,12 @@ function BookingForm() {
   return (
     <form onSubmit={submit} className="bubble bg-white p-6 text-ink sm:p-10">
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Your name" name="name" autoComplete="name" />
-        <Field label="Phone number" name="phone" type="tel" autoComplete="tel" />
+        <Field label="Your Name" name="name" autoComplete="name" />
+        <Field label="Phone Number" name="phone" type="tel" autoComplete="tel" />
         <Field label="City" name="city" autoComplete="address-level2" />
         <label className="block text-[15px] font-semibold">
-          Type of session
-          <select name="session" className={`${field} h-[54px]`}><option>In clinic</option><option>Online</option><option>Not sure yet</option></select>
+          Type of Session
+          <select name="session" className={`${field} h-[54px]`}><option>In Clinic</option><option>Online</option><option>Not Sure Yet</option></select>
         </label>
         <label className="block text-[15px] font-semibold sm:col-span-2">
           What would you like help with?
@@ -51,7 +51,7 @@ function BookingForm() {
       <button className="mt-6 w-full rounded-full bg-accent py-4 text-lg font-bold text-brand hover:bg-accent-hover">Send on WhatsApp</button>
       <p role="status" className="mt-4 font-semibold text-brand empty:hidden">{status}</p>
       {chat && <p className="mt-2">WhatsApp did not open? <a className="link text-brand! font-semibold" href={chat} target="_blank" rel="noopener">Open the chat</a> or call {me.phone}.</p>}
-      <p className="mt-4 text-sm">WhatsApp opens with your details filled in. Nothing is stored on this website. <a className="link text-brand!" href="#/privacy">Privacy policy</a></p>
+      <p className="mt-4 text-sm">WhatsApp opens with your details filled in. Nothing is stored on this website. <a className="link text-brand!" href="#/privacy">Privacy Policy</a></p>
     </form>
   )
 }
@@ -65,19 +65,19 @@ function Hero() {
     <section className="overflow-hidden bg-accent">
       <div className="wrap grid items-center gap-12 pt-10 pb-20 md:pt-16 md:pb-28 lg:grid-cols-[1.08fr_1fr]">
         <div>
-          <h1 className="text-[clamp(46px,7.2vw,100px)] leading-[.95]! font-extrabold tracking-[-.035em]">Every child has something to say.</h1>
+          <h1 className="text-[clamp(46px,7.2vw,100px)] leading-[.95]! font-extrabold tracking-[-.035em]">Every Child Has Something to Say.</h1>
           <p className="mt-8 max-w-[34em] text-lg md:text-xl">{me.fullName} is a speech therapist in {me.city}, trained in both speech therapy and clinical psychology. Help with talking, understanding and behaviour, for children and adults.</p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a href="#book" className="rounded-full bg-brand px-8 py-4 text-lg font-bold text-white hover:bg-brand-hover">Book a first visit</a>
-            <a href="#milestones" className="link text-lg font-semibold">Check speech milestones</a>
+            <a href="#book" className="rounded-full bg-brand px-8 py-4 text-lg font-bold text-white hover:bg-brand-hover">Book a First Visit</a>
+            <a href="#milestones" className="link text-lg font-semibold">Check Speech Milestones</a>
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-[620px]">
           <Stock name="laugh" eager className="aspect-[1/1.02] w-full rounded-[150px_150px_150px_16px] object-[22%_center] max-sm:rounded-[90px_90px_90px_12px]" />
           <div aria-hidden="true" className="font-display font-bold text-brand">
-            <span className="says top-[6%] right-0 bg-white text-xl [animation-delay:.3s] sm:text-2xl">mm…</span>
-            <span className="says top-[27%] -right-1 bg-blush text-2xl [animation-delay:.8s] sm:text-3xl lg:-right-5">mama</span>
-            <span className="says right-4 -bottom-6 bg-white text-3xl [animation-delay:1.3s] sm:text-5xl">mama, look!</span>
+            <span className="says top-[6%] right-0 bg-white text-xl [animation-delay:.3s] sm:text-2xl">Mm…</span>
+            <span className="says top-[27%] -right-1 bg-blush text-2xl [animation-delay:.8s] sm:text-3xl lg:-right-5">Mama</span>
+            <span className="says right-4 -bottom-6 bg-white text-3xl [animation-delay:1.3s] sm:text-5xl">Mama, look!</span>
           </div>
         </div>
       </div>
@@ -112,7 +112,7 @@ function Milestones() {
   }
   return (
     <Section id="milestones" className="on-dark bg-brand">
-      <h2 className="max-w-[16em]">What are most children saying at this age?</h2>
+      <h2 className="max-w-[16em]">What Are Most Children Saying at This Age?</h2>
       <div role="tablist" aria-label="Child's age" onKeyDown={onKeyDown} className="mt-10 flex flex-wrap gap-2.5">
         {milestones.map((x, n) => (
           <button key={x.age} ref={(el) => { tabs.current[n] = el }} role="tab" id={`age-${n}`} aria-selected={n === i} aria-controls="milestone" tabIndex={n === i ? 0 : -1} onClick={() => setI(n)}
@@ -137,7 +137,7 @@ const shapes = { tall: ['aspect-[4/5]', 'md:flex-[0.8]'], wide: ['aspect-[3/2]',
 function Activities() {
   return (
     <Section id="activities" className="bg-mist">
-      <h2>Beyond the clinic</h2>
+      <h2>Beyond the Clinic</h2>
       {activities.map((a) => (
         <article key={a.title} className="mt-12 md:mt-16">
           <div className="grid gap-x-16 gap-y-4 lg:grid-cols-2">
@@ -177,7 +177,7 @@ function Reviews() {
   if (!first) return null
   return (
     <Section id="reviews" className="bg-blush">
-      <h2>What clients say</h2>
+      <h2>What Clients Say</h2>
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
         <Review review={first} large />
         <div className="space-y-10">{others.map((r) => <Review key={r.name} review={r} />)}</div>
@@ -209,8 +209,8 @@ export default function Home() {
       <Hero />
 
       <section aria-label="Where to start" className="grid md:grid-cols-2">
-        <Path photo="father" focus="object-[82%_center]" className="bg-tint" href="#/services/speech-delay" quote="“My child isn’t talking the way I expected.”" text="Late to talk, hard to understand, or getting stuck on words. Find out what is happening and what helps." cta="Speech and language" />
-        <Path photo="kitchen" focus="object-[24%_center]" className="bg-blush" href="#/services/behavioural-therapy" quote="“I don’t know what is behind this behaviour.”" text="Meltdowns, routines and big reactions usually have a reason. We look for it together, then teach an easier way." cta="Behavioural therapy" />
+        <Path photo="father" focus="object-[82%_center]" className="bg-tint" href="#/services/speech-delay" quote="“My child isn’t talking the way I expected.”" text="Late to talk, hard to understand, or getting stuck on words. Find out what is happening and what helps." cta="Speech and Language" />
+        <Path photo="kitchen" focus="object-[24%_center]" className="bg-blush" href="#/services/behavioural-therapy" quote="“I don’t know what is behind this behaviour.”" text="Meltdowns, routines and big reactions usually have a reason. We look for it together, then teach an easier way." cta="Behavioural Therapy" />
       </section>
 
       <Section id="about">
@@ -240,7 +240,7 @@ export default function Home() {
       <Section id="services" className="bg-mist">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <h2>How I can help</h2>
+            <h2>How I Can Help</h2>
             <p className="mt-5 text-lg">Each page lists the signs to look for and what therapy involves.</p>
           </div>
           <ul className="border-t border-line">
@@ -258,7 +258,7 @@ export default function Home() {
       </Section>
 
       <Section>
-        <h2 className="max-w-[14em]">Your first visit is a conversation, not a test</h2>
+        <h2 className="max-w-[14em]">Your First Visit Is a Conversation, Not a Test</h2>
         <ol className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(([t, d], i) => (
             <li key={t}><span aria-hidden="true" className="bubble flex h-16 w-[72px] items-center justify-center bg-accent font-display text-3xl font-extrabold text-brand">{i + 1}</span><h3 className="mt-6 text-2xl font-bold">{t}</h3><p className="mt-3 text-[17px]">{d}</p></li>
@@ -269,21 +269,21 @@ export default function Home() {
       <section className="grid bg-tint lg:grid-cols-2">
         <Stock name="tablet" className="h-80 w-full md:h-[460px] lg:h-full" />
         <div className="px-4 py-16 md:px-12 md:py-24 lg:max-w-[660px] lg:px-20">
-          <h2>In {me.city}, or from your sofa</h2>
-          <h3 className="mt-9 text-2xl font-bold">In clinic</h3>
+          <h2>In {me.city}, or From Your Sofa</h2>
+          <h3 className="mt-9 text-2xl font-bold">In Clinic</h3>
           <p className="mt-2 text-[17px]">Face to face at {clinic}. Best for very young children, hands-on play, and anyone who finds screens difficult.</p>
           <h3 className="mt-7 text-2xl font-bold">Online</h3>
           <p className="mt-2 text-[17px]">By video from home. Best for parent coaching, older children, adults and families abroad. Available in {onlineCities.slice(0, -1).join(', ')}, {onlineCities.at(-1)} and anywhere else with a good connection.</p>
-          {isSet(me.onlineFee) && isSet(me.clinicFee) && <p className="mt-7 text-[17px] font-semibold">Online {me.onlineFee}. In clinic {me.clinicFee}.</p>}
+          {isSet(me.onlineFee) && isSet(me.clinicFee) && <p className="mt-7 text-[17px] font-semibold">Online {me.onlineFee}. In Clinic {me.clinicFee}.</p>}
         </div>
       </section>
 
       {realVideos.length > 0 && (
-        <Section><h2>Watch and learn</h2><div className="mt-10 grid gap-8 md:grid-cols-2">{realVideos.map((v) => <Video key={v.id} {...v} />)}</div></Section>
+        <Section><h2>Watch and Learn</h2><div className="mt-10 grid gap-8 md:grid-cols-2">{realVideos.map((v) => <Video key={v.id} {...v} />)}</div></Section>
       )}
 
       <Section id="blog">
-        <h2>Short reads for parents</h2>
+        <h2>Short Reads for Parents</h2>
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <Reveal>
             <a href={`#/blog/${lead.slug}`} className="group block">
@@ -302,7 +302,7 @@ export default function Home() {
 
       <Section id="faq" className="bg-mist">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
-          <h2>Questions parents ask</h2>
+          <h2>Questions Parents Ask</h2>
           <div className="border-t border-line">
             {faqs.map(([q, a]) => (
               <details key={q} className="group border-b border-line">
@@ -317,7 +317,7 @@ export default function Home() {
       <section id="book" className="on-dark scroll-mt-[72px]! bg-brand py-16 md:py-28 lg:scroll-mt-[85px]!">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
           <div>
-            <h2 className="text-[40px]! leading-[1.02]! md:text-[64px]!">Tell me what you’ve noticed.</h2>
+            <h2 className="text-[40px]! leading-[1.02]! md:text-[64px]!">Tell Me What You’ve Noticed.</h2>
             <p className="mt-6 max-w-[30em] text-lg">You do not need a diagnosis, a referral or the right words. Write a few lines, or call if that is easier.</p>
             <ContactButtons className="mt-8" />
             {hasHours && <dl className="mt-10 space-y-2">{openHours.map(([d, h]) => <div key={d} className="flex gap-4"><dt className="w-44 font-bold">{d}</dt><dd>{h}</dd></div>)}</dl>}
@@ -340,8 +340,8 @@ function Credentials({ className = '' }) {
 export function ReadyBar() {
   return (
     <div className="bubble grid items-center gap-6 bg-accent p-7 md:grid-cols-2 md:p-12">
-      <h2>Not sure where to start? Just ask.</h2>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:justify-end"><a href="#book" className="rounded-full bg-brand px-8 py-4 text-lg font-bold text-white hover:bg-brand-hover">Book a first visit</a><a href={waHref()} className="link text-lg font-semibold">WhatsApp</a></div>
+      <h2>Not Sure Where to Start? Just Ask.</h2>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:justify-end"><a href="#book" className="rounded-full bg-brand px-8 py-4 text-lg font-bold text-white hover:bg-brand-hover">Book a First Visit</a><a href={waHref()} className="link text-lg font-semibold">WhatsApp</a></div>
     </div>
   )
 }

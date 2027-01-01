@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Menu, MessageCircle, Phone, Search, X } from 'lucide-react'
+import { ArrowUp, ChevronDown, Menu, MessageCircle, Phone, Search, X } from 'lucide-react'
 import { articles, hours, isSet, me, services } from './content.js'
 import { Logo, SocialLinks, phoneLabel, telHref, waHref } from './ui.jsx'
 
@@ -97,7 +97,7 @@ function Header() {
               : <ServicesMenu key={label} />)}
             <a href={telHref} className="ml-3 rounded-full border-2 border-line bg-tint px-[18px] py-2 text-[15px] font-bold hover:border-brand">{phoneLabel}</a>
           </nav>
-          <a href="#book" className="hidden rounded-full bg-accent px-5 py-2.5 font-bold text-brand hover:bg-accent-hover sm:block">Book a visit</a>
+          <a href="#book" className="hidden rounded-full bg-accent px-5 py-2.5 font-bold text-brand hover:bg-accent-hover sm:block">Book a Visit</a>
           <button onClick={() => setSearch(true)} aria-label="Search" className="p-2 text-brand"><Search size={20} strokeWidth={3} /></button>
           <button onClick={() => setMenu(true)} aria-label="Open menu" className="p-2 text-brand xl:hidden"><Menu size={26} /></button>
         </div>
@@ -114,7 +114,7 @@ function Header() {
                 <div className="pt-2">{services.map((s) => <a key={s.slug} href={`#/services/${s.slug}`} className="block rounded-[10px] px-3 py-2 text-base hover:bg-tint">{s.title}</a>)}</div>
               </details>
             ))}
-          <a href="#book" className="mt-6 block rounded-full bg-accent py-3 text-center font-bold text-brand">Book a visit</a>
+          <a href="#book" className="mt-6 block rounded-full bg-accent py-3 text-center font-bold text-brand">Book a Visit</a>
         </nav>
       </Dialog>
       <Dialog open={search} onClose={() => setSearch(false)} label="Search" className="mx-auto mt-24 max-h-[70dvh] w-[min(640px,92vw)] rounded-3xl bg-white">
@@ -148,9 +148,9 @@ function Footer() {
           <ul className="space-y-2.5">{services.map((s) => <li key={s.slug}><a className="hover:underline" href={`#/services/${s.slug}`}>{s.title}</a></li>)}</ul>
         </div>
         <div>
-          <FootHead>Find your way</FootHead>
+          <FootHead>Find Your Way</FootHead>
           <ul className="space-y-2.5">
-            {[['Book a visit', '#book'], ['Speech milestones', '#milestones'], ['About Maria', '#about'], ['Conferences and TV', '#activities'], ['Client reviews', '#reviews'], ['Articles', '#blog'], ['Questions', '#faq']].map(([l, h]) => <li key={h}><a className="hover:underline" href={h}>{l}</a></li>)}
+            {[['Book a Visit', '#book'], ['Speech Milestones', '#milestones'], ['About Maria', '#about'], ['Conferences and TV', '#activities'], ['Client Reviews', '#reviews'], ['Articles', '#blog'], ['Questions', '#faq']].map(([l, h]) => <li key={h}><a className="hover:underline" href={h}>{l}</a></li>)}
           </ul>
         </div>
       </div>
@@ -167,6 +167,22 @@ function Footer() {
   )
 }
 
+function BackToTop() {
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setShown(window.scrollY > 900)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  if (!shown) return null
+  return (
+    <button onClick={() => window.scrollTo({ top: 0 })} aria-label="Back to top" className="fixed right-3 bottom-[76px] z-30 flex size-12 items-center justify-center rounded-full border-2 border-white bg-brand text-white shadow-lg hover:bg-brand-hover md:right-6 md:bottom-6">
+      <ArrowUp size={22} strokeWidth={2.5} />
+    </button>
+  )
+}
+
 export default function Layout({ children }) {
   const fab = 'flex h-[50px] flex-1 items-center justify-center gap-2 rounded-full text-[15px] font-bold shadow-lg'
   return (
@@ -174,6 +190,7 @@ export default function Layout({ children }) {
       <Header />
       <main>{children}</main>
       <Footer />
+      <BackToTop />
       <div className="fixed inset-x-3 bottom-3 z-30 flex gap-3 md:hidden">
         <a href={telHref} className={`${fab} bg-accent text-brand`}><Phone size={18} />Call</a>
         <a href={waHref()} className={`${fab} bg-whatsapp text-white`}><MessageCircle size={18} />WhatsApp</a>

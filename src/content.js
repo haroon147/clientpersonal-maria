@@ -39,8 +39,8 @@ export const credentials = [
   ['MS, Speech and Language Therapy', 'Postgraduate training in assessing and treating speech and language.'],
   ['MS, Clinical Psychology', 'Postgraduate training in emotional, behavioural and psychological difficulties.'],
   ['BS, Applied Psychology', 'A foundation in how people learn, think and behave.'],
-  ['Board certified', 'Board Certified Pediatric Assessment Language Therapist.'],
-  ['Professional memberships', 'Australia and New Zealand: 19165. American Association: C2405069695. Pakistan Association: 197.'],
+  ['Board Certified', 'Board Certified Pediatric Assessment Language Therapist.'],
+  ['Professional Memberships', 'Australia and New Zealand: 19165. American Association: C2405069695. Pakistan Association: 197.'],
 ]
 
 // Conferences, television and other professional activities. Photos live in
@@ -48,7 +48,7 @@ export const credentials = [
 // or 'poster' (9:5).
 export const activities = [
   {
-    title: 'Speaking at an international conference in Malaysia',
+    title: 'Speaking at an International Conference in Malaysia',
     text: 'In June 2025 I was an oral presenter at the 2nd Malaysian International Integrative Healthcare Conference, organised by the University of Cyberjaya. My talk was “Assessment of Gastrointestinal, Sleep Problems, and their Impact on Quality of Life of Rural Populations in Tertiary Care Hospitals in Lahore”.',
     photos: [
       { file: 'conference-talk.jpg', shape: 'tall', alt: 'Maria Ishtiaq holding a microphone and presenting slides in a lecture hall', caption: 'Presenting the research' },
@@ -57,7 +57,7 @@ export const activities = [
     ],
   },
   {
-    title: 'On television with Juggun Kazim',
+    title: 'On Television with Juggun Kazim',
     text: 'I joined Juggun Kazim’s show as a guest.',
     photos: [
       { file: 'tv-group.jpg', shape: 'wide', alt: 'Maria Ishtiaq, second from left, with the host and other guests on the television set', caption: 'With the host and fellow guests' },
@@ -76,8 +76,8 @@ export const recognition = {
 // no comment. The first review with text is shown large.
 export const reviews = [
   { name: 'Araiz Ali', date: '28 November 2026', text: 'My consultation with Ms. Maria Ishtiaq was an exceptionally gratifying experience. Her professional acumen, compassionate demeanour, and nuanced understanding of speech and fluency disorders are truly commendable. I particularly appreciated her empathetic approach and the confidence she instilled throughout the consultation. Her remarkable combination of clinical expertise and interpersonal sensitivity distinguishes her as an exemplary practitioner. I wholeheartedly recommend her to anyone seeking proficient and compassionate speech therapy.' },
-  { name: 'Firdos Sajid', date: '26 December 2026', text: 'She was very nice and i m satisfied she explained very well' },
-  { name: 'Faryal Zahid', date: '14 December 2026', text: 'She made me understand the concerns i have.' },
+  { name: 'Firdos Sajid', date: '26 December 2026', text: "She was very nice and I'm satisfied. She explained very well." },
+  { name: 'Faryal Zahid', date: '14 December 2026', text: 'She made me understand the concerns I have.' },
   { name: 'Nimra Khan', date: '3 December 2026', text: '' },
   { name: 'H.A', date: '22 November 2026', text: '' },
   { name: 'Taifoor Nawaz Khan', date: '21 November 2026', text: '' },
@@ -154,19 +154,19 @@ export const services = [
 // Based on the CDC "Learn the Signs. Act Early." checklists: things most
 // children (75% or more) do by each age.
 export const milestones = [
-  { age: '12 months', say: 'mama', items: ['Calls a parent "mama", "baba" or another special name', 'Waves bye-bye', 'Understands "no" by pausing or stopping'] },
-  { age: '18 months', say: 'ball!', items: ['Tries to say three or more words besides mama and baba', 'Follows a one-step direction without a gesture', 'Points to show you something interesting'] },
-  { age: '2 years', say: 'more milk', items: ['Says at least two words together', 'Points to things in a book when you ask', 'Uses more gestures than waving and pointing'] },
-  { age: '2½ years', say: 'doggie run', items: ['Says about 50 words', 'Puts two words together with an action word', 'Names things in a book when you ask what they are'] },
-  { age: '3 years', say: 'where is baba going?', items: ['Has a conversation with at least two back-and-forth turns', 'Asks who, what, where or why questions', 'Is understood by other people most of the time'] },
-  { age: '4 years', say: 'I want to play outside now', items: ['Says sentences with four or more words', 'Says some words from a song or story', 'Talks about something that happened during the day'] },
+  { age: '12 Months', say: 'Mama', items: ['Calls a parent "Mama", "Baba" or another special name', 'Waves bye-bye', 'Understands "no" by pausing or stopping'] },
+  { age: '18 Months', say: 'Ball!', items: ['Tries to say three or more words besides Mama and Baba', 'Follows a one-step direction without a gesture', 'Points to show you something interesting'] },
+  { age: '2 Years', say: 'More milk', items: ['Says at least two words together', 'Points to things in a book when you ask', 'Uses more gestures than waving and pointing'] },
+  { age: '2½ Years', say: 'Doggie run', items: ['Says about 50 words', 'Puts two words together with an action word', 'Names things in a book when you ask what they are'] },
+  { age: '3 Years', say: 'Where is Baba going?', items: ['Has a conversation with at least two back-and-forth turns', 'Asks who, what, where or why questions', 'Is understood by other people most of the time'] },
+  { age: '4 Years', say: 'I want to play outside now', items: ['Says sentences with four or more words', 'Says some words from a song or story', 'Talks about something that happened during the day'] },
 ]
 
 export const steps = [
-  ['Come prepared', 'Bring any medical, hearing or school reports, and a few notes or short videos showing what worries you at home.'],
-  ['Full assessment', 'We talk about development, health, languages at home and daily routines, then look at communication, play and behaviour.'],
-  ['Shared goals', 'We agree on a small number of useful goals. They are specific, realistic and chosen with you.'],
-  ['Your written plan', 'You leave knowing the next steps, what to practise at home and when progress will be reviewed.'],
+  ['Come Prepared', 'Bring any medical, hearing or school reports, and a few notes or short videos showing what worries you at home.'],
+  ['Full Assessment', 'We talk about development, health, languages at home and daily routines, then look at communication, play and behaviour.'],
+  ['Shared Goals', 'We agree on a small number of useful goals. They are specific, realistic and chosen with you.'],
+  ['Your Written Plan', 'You leave knowing the next steps, what to practise at home and when progress will be reviewed.'],
 ]
 
 export const faqs = [
@@ -187,17 +187,17 @@ export const articles = [
     slug: 'when-should-my-child-talk', photo: 'toddler', title: 'When Should My Child Start Talking?',
     body: [
       ['', 'Children learn to talk at different speeds, so one late word is rarely a reason to panic. Milestones are still useful, because they show when it is worth asking for advice.'],
-      ['A rough guide', 'Around their first birthday, many children call a parent by a special name such as mama or baba. By 18 months most try several other words. By two, most are putting two words together, such as "more milk". By two and a half, many say about 50 words.'],
-      ['Look beyond words', 'Pointing, copying, showing you things and responding to their name all matter. A child who communicates a lot without words is in a different position from one who rarely tries.'],
-      ['When to get advice', 'Ask for an assessment if your child misses these milestones, loses skills they had, or if you are simply worried. A hearing test is a sensible early step, since even a mild or temporary loss can affect speech.'],
+      ['A Rough Guide', 'Around their first birthday, many children call a parent by a special name such as Mama or Baba. By 18 months most try several other words. By two, most are putting two words together, such as "more milk". By two and a half, many say about 50 words.'],
+      ['Look Beyond Words', 'Pointing, copying, showing you things and responding to their name all matter. A child who communicates a lot without words is in a different position from one who rarely tries.'],
+      ['When to Get Advice', 'Ask for an assessment if your child misses these milestones, loses skills they had, or if you are simply worried. A hearing test is a sensible early step, since even a mild or temporary loss can affect speech.'],
     ],
   },
   {
     slug: 'behaviour-is-communication', photo: 'car', title: 'Why Meltdowns Happen, and What to Do First',
     body: [
       ['', 'A meltdown is usually a sign that a child is overwhelmed or cannot express what they need. Asking "what is this telling me?" gets further than asking "how do I stop this?".'],
-      ['Look for the pattern', 'For a week, note what happened just before, what the child did, and what happened after. Hunger, tiredness, noise, waiting and sudden changes are common triggers.'],
-      ['During the meltdown', 'Keep everyone safe, lower your voice and use very few words. This is not the time to teach or to reason.'],
+      ['Look for the Pattern', 'For a week, note what happened just before, what the child did, and what happened after. Hunger, tiredness, noise, waiting and sudden changes are common triggers.'],
+      ['During the Meltdown', 'Keep everyone safe, lower your voice and use very few words. This is not the time to teach or to reason.'],
       ['Afterwards', 'When everyone is calm, teach one easier way to ask, such as a word, sign or picture for "help" or "break". Respond quickly when your child uses it. If anyone is being hurt, or it happens often, get professional support.'],
     ],
   },
@@ -205,37 +205,37 @@ export const articles = [
     slug: 'two-languages', photo: 'alphabet', title: 'Will Two Languages Confuse My Child?',
     body: [
       ['', 'Families are often told to drop a language when a child is slow to talk. Research does not support this. Learning two languages does not cause a language disorder.'],
-      ['Mixing is normal', 'Using Urdu and English in the same sentence is something fluent bilingual adults do too. It is not a sign of confusion.'],
-      ['Count words in every language', 'If your child says some words in Urdu and others in Punjabi or English, count them all together. Looking at one language alone can make a child seem behind when they are not.'],
-      ['Speak what feels natural', 'Children benefit from rich, relaxed conversation. That is easiest in the language you know best.'],
+      ['Mixing Is Normal', 'Using Urdu and English in the same sentence is something fluent bilingual adults do too. It is not a sign of confusion.'],
+      ['Count Words in Every Language', 'If your child says some words in Urdu and others in Punjabi or English, count them all together. Looking at one language alone can make a child seem behind when they are not.'],
+      ['Speak What Feels Natural', 'Children benefit from rich, relaxed conversation. That is easiest in the language you know best.'],
     ],
   },
   {
     slug: 'stuttering-in-young-children', photo: 'bubbles', title: 'My Child Has Started Stuttering. Should I Worry?',
     body: [
       ['', 'Stuttering often begins between the ages of two and five, sometimes quite suddenly. Many young children stop without therapy, but it is hard to predict which ones will.'],
-      ['How to respond', 'Give your child time, keep natural eye contact and listen to what they are saying rather than how. Avoid finishing sentences or telling them to "slow down" or "take a breath".'],
-      ['When to get help', 'Arrange an assessment if it has lasted more than six months, if there is a family history of stuttering, if your child shows tension or avoids talking, or if it bothers them or you.'],
+      ['How to Respond', 'Give your child time, keep natural eye contact and listen to what they are saying rather than how. Avoid finishing sentences or telling them to "slow down" or "take a breath".'],
+      ['When to Get Help', 'Arrange an assessment if it has lasted more than six months, if there is a family history of stuttering, if your child shows tension or avoids talking, or if it bothers them or you.'],
     ],
   },
   {
     slug: 'speech-practice-at-home', photo: 'reading', title: 'Five Easy Ways to Build Language at Home',
     body: [
       ['', 'You do not need flashcards or special toys. Ordinary routines are full of chances to talk.'],
-      ['1. Follow their lead', 'Talk about what your child is already looking at or playing with.'],
-      ['2. Add one word', 'If your child says "car", you say "fast car".'],
+      ['1. Follow Their Lead', 'Talk about what your child is already looking at or playing with.'],
+      ['2. Add One Word', 'If your child says "car", you say "fast car".'],
       ['3. Wait', 'After you ask or say something, count silently to five. Many children need the extra time.'],
-      ['4. Offer choices', '"Apple or banana?" invites more language than "Do you want a snack?".'],
-      ['5. Share a book', 'Name pictures, make the sounds and let your child turn the pages. There is no need to read every word.'],
+      ['4. Offer Choices', '"Apple or banana?" invites more language than "Do you want a snack?".'],
+      ['5. Share a Book', 'Name pictures, make the sounds and let your child turn the pages. There is no need to read every word.'],
     ],
   },
   {
     slug: 'first-speech-therapy-session', photo: 'drawing', title: 'How to Prepare for a First Speech Therapy Session',
     body: [
       ['', 'A first session is mostly conversation and, for children, play. A little preparation helps you get more out of it.'],
-      ['What to bring', 'Any hearing, medical or school reports, a list of words your child uses, and one or two short videos from home. Children do not always talk in a new room, so videos are very useful.'],
-      ['What to tell your child', 'Keep it simple: "We are going to meet someone and play." Avoid calling it a test.'],
-      ['What to ask', 'Ask what the main goal is, what to practise at home, and how progress will be measured.'],
+      ['What to Bring', 'Any hearing, medical or school reports, a list of words your child uses, and one or two short videos from home. Children do not always talk in a new room, so videos are very useful.'],
+      ['What to Tell Your Child', 'Keep it simple: "We are going to meet someone and play." Avoid calling it a test.'],
+      ['What to Ask', 'Ask what the main goal is, what to practise at home, and how progress will be measured.'],
     ],
   },
 ]
@@ -245,7 +245,7 @@ export const pages = {
     title: 'Privacy Policy',
     body: [
       ['', 'This website does not use accounts, advertising or tracking cookies.'],
-      ['The booking form', 'When you submit the form, your details are placed in a WhatsApp message that you choose whether to send. This website does not keep a copy. Messages you send are handled by WhatsApp under its own privacy policy.'],
+      ['The Booking Form', 'When you submit the form, your details are placed in a WhatsApp message that you choose whether to send. This website does not keep a copy. Messages you send are handled by WhatsApp under its own privacy policy.'],
       ['Videos', 'If you play a video, it loads from YouTube, which may collect data under its own policy.'],
     ],
   },

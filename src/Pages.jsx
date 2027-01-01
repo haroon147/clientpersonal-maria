@@ -23,10 +23,10 @@ function Shell({ title, intro, children, back, photo }) {
 export function ServicePage({ service: s }) {
   const list = (items) => <ul className="mt-5 space-y-3">{items.map((x) => <li key={x} className="flex gap-3"><Check className="mt-0.5 shrink-0 text-brand" size={20} strokeWidth={3} />{x}</li>)}</ul>
   return (
-    <Shell title={s.title} intro={s.intro} photo={s.photo} back={['All services', '#services']}>
+    <Shell title={s.title} intro={s.intro} photo={s.photo} back={['All Services', '#services']}>
       <div className="grid gap-6 md:grid-cols-2">
-        <section className="bubble bg-tint p-8"><h2 className="text-2xl!">Signs to look for</h2>{list(s.signs)}</section>
-        <section className="card p-8!"><h2 className="text-2xl!">How therapy helps</h2>{list(s.help)}</section>
+        <section className="bubble bg-tint p-8"><h2 className="text-2xl!">Signs to Look For</h2>{list(s.signs)}</section>
+        <section className="card p-8!"><h2 className="text-2xl!">How Therapy Helps</h2>{list(s.help)}</section>
       </div>
       {s.note && <p className="mt-8 rounded-2xl bg-accent/25 p-6 font-semibold text-brand">{s.note}</p>}
     </Shell>
@@ -44,5 +44,5 @@ export function TextPage({ page, back }) {
 }
 
 export function NotFound() {
-  return <Shell title="Page not found" intro="This page does not exist. Use the menu, or go back to the home page." back={['Home', '#/']} />
+  return <Shell title="Page Not Found" intro="This page does not exist. Use the menu, or go back to the home page." back={['Home', '#/']} />
 }
