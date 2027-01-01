@@ -1,0 +1,313 @@
+import { useRef, useState } from 'react'
+import { ArrowRight, Check, Play, Plus } from 'lucide-react'
+import { articles, credentials, faqs, hours, isSet, me, milestones, onlineCities, reviews, services, steps, videos, yearsOfExperience } from './content.js'
+import { clinic, ContactButtons, Photo, Reveal, Stock, waHref } from './ui.jsx'
+
+const field = 'mt-1.5 w-full rounded-xl border border-line bg-mist px-4 text-base text-ink'
+
+function Field({ label, name, ...props }) {
+  return (
+    <label className="block text-[15px] font-semibold">
+      {label}
+      <input name={name} required className={`${field} h-[54px]`} {...props} />
+    </label>
+  )
+}
+
+function BookingForm() {
+  const [status, setStatus] = useState('')
+  const [chat, setChat] = useState('')
+  const submit = (e) => {
+    e.preventDefault()
+    const d = Object.fromEntries(new FormData(e.currentTarget))
+    if (!me.whatsapp) {
+      setStatus('Booking is not connected yet. Add a WhatsApp number in src/content.js.')
+      return
+    }
+    const text = `Hello, I would like to book an appointment.\n\nName: ${d.name}\nPhone: ${d.phone}\nCity: ${d.city}\nSession: ${d.session}\n\n${d.message}`
+    const url = waHref(text)
+    setChat(url)
+    setStatus('Your message is ready. Press Send in WhatsApp to finish your booking.')
+    // If the browser blocks the new tab, open WhatsApp in this one instead.
+    const tab = window.open(url, '_blank')
+    if (tab) tab.opener = null
+    else window.location.href = url
+  }
+  return (
+    <form onSubmit={submit} className="bubble bg-white p-6 text-ink sm:p-10">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field label="Your name" name="name" autoComplete="name" />
+        <Field label="Phone number" name="phone" type="tel" autoComplete="tel" />
+        <Field label="City" name="city" autoComplete="address-level2" />
+        <label className="block text-[15px] font-semibold">
+          Type of session
+          <select name="session" className={`${field} h-[54px]`}><option>In clinic</option><option>Online</option><option>Not sure yet</option></select>
+        </label>
+        <label className="block text-[15px] font-semibold sm:col-span-2">
+          What would you like help with?
+          <textarea name="message" required rows={4} className={`${field} py-3`} />
+        </label>
+      </div>
+      <button className="mt-6 w-full rounded-full bg-accent py-4 text-lg font-bold text-brand hover:bg-accent-hover">Send on WhatsApp</button>
+      <p role="status" className="mt-4 font-semibold text-brand empty:hidden">{status}</p>
+      {chat && <p className="mt-2">WhatsApp did not open? <a className="link text-brand! font-semibold" href={chat} target="_blank" rel="noopener">Open the chat</a> or call {me.phone}.</p>}
+      <p className="mt-4 text-sm">WhatsApp opens with your details filled in. Nothing is stored on this website. <a className="link text-brand!" href="#/privacy">Privacy policy</a></p>
+    </form>
+  )
+}
+
+const Section = ({ className = 'bg-white', children, ...p }) => (
+  <section className={`py-16 md:py-28 ${className}`} {...p}><div className="wrap">{children}</div></section>
+)
+
+function Hero() {
+  return (
+    <section className="overflow-hidden bg-accent">
+      <div className="wrap grid items-center gap-12 pt-10 pb-20 md:pt-16 md:pb-28 lg:grid-cols-[1.08fr_1fr]">
+        <div>
+          <h1 className="text-[clamp(46px,7.2vw,100px)] leading-[.95]! font-extrabold tracking-[-.035em]">Every child has something to say.</h1>
+          <p className="mt-8 max-w-[34em] text-lg md:text-xl">{me.fullName} is a speech therapist in {me.city}, trained in both speech therapy and clinical psychology. Help with talking, understanding and behaviour, for children and adults.</p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href="#book" className="rounded-full bg-brand px-8 py-4 text-lg font-bold text-white hover:bg-brand-hover">Book a first visit</a>
+            <a href="#milestones" className="link text-lg font-semibold">Check speech milestones</a>
+          </div>
+        </div>
+        <div className="relative mx-auto w-full max-w-[620px]">
+          <Stock name="laugh" eager className="aspect-[1/1.02] w-full rounded-[150px_150px_150px_16px] object-[22%_center] max-sm:rounded-[90px_90px_90px_12px]" />
+          <div aria-hidden="true" className="font-display font-bold text-brand">
+            <span className="says top-[6%] right-0 bg-white text-xl [animation-delay:.3s] sm:text-2xl">mm…</span>
+            <span className="says top-[27%] -right-1 bg-blush text-2xl [animation-delay:.8s] sm:text-3xl lg:-right-5">mama</span>
+            <span className="says right-4 -bottom-6 bg-white text-3xl [animation-delay:1.3s] sm:text-5xl">mama, look!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Path({ photo, focus, quote, text, href, cta, className }) {
+  return (
+    <a href={href} className={`group grid sm:grid-cols-[1fr_1.1fr] md:grid-cols-1 xl:grid-cols-[1fr_1.15fr] ${className}`}>
+      <Stock name={photo} className={`h-64 w-full sm:h-full md:h-72 xl:h-full ${focus}`} />
+      <div className="flex flex-col items-start p-8 md:p-12 xl:py-20">
+        <h2 className="text-[28px]! leading-[1.15]! md:text-[34px]!">{quote}</h2>
+        <p className="mt-5 text-[17px]">{text}</p>
+        <span className="mt-8 inline-flex items-center gap-2 text-lg font-bold text-brand underline decoration-2 underline-offset-[6px]">{cta}<ArrowRight size={20} className="transition-transform group-hover:translate-x-1" /></span>
+      </div>
+    </a>
+  )
+}
+
+function Milestones() {
+  const [i, setI] = useState(2)
+  const tabs = useRef([])
+  const m = milestones[i]
+  const onKeyDown = (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+    if (!step) return
+    e.preventDefault()
+    const next = (i + step + milestones.length) % milestones.length
+    setI(next)
+    tabs.current[next].focus()
+  }
+  return (
+    <Section id="milestones" className="on-dark bg-brand">
+      <h2 className="max-w-[16em]">What are most children saying at this age?</h2>
+      <div role="tablist" aria-label="Child's age" onKeyDown={onKeyDown} className="mt-10 flex flex-wrap gap-2.5">
+        {milestones.map((x, n) => (
+          <button key={x.age} ref={(el) => { tabs.current[n] = el }} role="tab" id={`age-${n}`} aria-selected={n === i} aria-controls="milestone" tabIndex={n === i ? 0 : -1} onClick={() => setI(n)}
+            className={`rounded-full px-5 py-2.5 text-[17px] font-bold ${n === i ? 'bg-accent text-brand' : 'bg-white/10 hover:bg-white/20'}`}>{x.age}</button>
+        ))}
+      </div>
+      <div role="tabpanel" id="milestone" aria-labelledby={`age-${i}`} className="mt-10 grid items-center gap-10 lg:min-h-[290px] lg:grid-cols-2 lg:gap-16">
+        <p key={i} className="says-big bg-accent font-display font-extrabold text-brand">“{m.say}”</p>
+        <ul className="divide-y divide-white/20">
+          {m.items.map((x) => <li key={x} className="flex gap-4 py-5 text-lg md:text-xl"><Check className="mt-1 shrink-0 text-accent" strokeWidth={3} />{x}</li>)}
+        </ul>
+      </div>
+      <p className="mt-10 max-w-[46em] text-[17px]">Count words in every language your child hears. Missing a milestone is not a diagnosis, but it is a good reason to ask. So is losing words your child used to say. <a className="link font-semibold" href="#book">Ask about your child</a></p>
+      <p className="mt-4 text-sm text-white/80">Milestones adapted from the CDC's “Learn the Signs. Act Early.” programme.</p>
+    </Section>
+  )
+}
+
+function Review({ review: r, large, className }) {
+  return (
+    <figure className={className}>
+      <blockquote className={`bubble bg-white ${large ? 'p-8 text-xl md:p-11 md:text-2xl md:leading-[1.5]' : 'p-8 text-xl'}`}>“{r.text}”</blockquote>
+      <figcaption className="mt-4 pl-2"><b className="text-brand">{r.name}</b><span className="block text-[15px]">Video consultation, {r.date}</span></figcaption>
+    </figure>
+  )
+}
+
+function Reviews() {
+  const [first, ...others] = reviews.filter((r) => isSet(r.text))
+  const ratings = reviews.filter((r) => !r.text).map((r) => r.name)
+  if (!first) return null
+  return (
+    <Section id="reviews" className="bg-blush">
+      <h2>What clients say</h2>
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
+        <Review review={first} large />
+        <div className="space-y-10">{others.map((r) => <Review key={r.name} review={r} />)}</div>
+      </div>
+      {ratings.length > 0 && <p className="mt-10 text-[17px]">{new Intl.ListFormat('en').format(ratings)} also rated their consultation “Satisfied”.</p>}
+    </Section>
+  )
+}
+
+function Video({ id, title }) {
+  const [on, setOn] = useState(false)
+  const box = 'bubble relative aspect-video w-full overflow-hidden bg-brand'
+  if (on) return <iframe className={box} src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`} title={title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+  return (
+    <button className={box} onClick={() => setOn(true)} aria-label={`Play: ${title}`}>
+      <img src={`https://img.youtube.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="absolute inset-0 size-full object-cover opacity-75" />
+      <Play size={52} fill="currentColor" className="relative mx-auto text-white" />
+    </button>
+  )
+}
+
+export default function Home() {
+  const realVideos = videos.filter((v) => isSet(v.id))
+  const openHours = hours.filter(([, h]) => isSet(h))
+  const hasHours = openHours.some(([, h]) => h !== 'Closed')
+  const [lead, ...rest] = articles
+  return (
+    <>
+      <Hero />
+
+      <section aria-label="Where to start" className="grid md:grid-cols-2">
+        <Path photo="father" focus="object-[82%_center]" className="bg-tint" href="#/services/speech-delay" quote="“My child isn’t talking the way I expected.”" text="Late to talk, hard to understand, or getting stuck on words. Find out what is happening and what helps." cta="Speech and language" />
+        <Path photo="kitchen" focus="object-[24%_center]" className="bg-blush" href="#/services/behavioural-therapy" quote="“I don’t know what is behind this behaviour.”" text="Meltdowns, routines and big reactions usually have a reason. We look for it together, then teach an easier way." cta="Behavioural therapy" />
+      </section>
+
+      <Section id="about">
+        <div className={`grid gap-12 lg:gap-20 ${me.aboutPhoto ? 'items-start lg:grid-cols-[.9fr_1fr]' : 'lg:grid-cols-[1.1fr_1fr]'}`}>
+          {me.aboutPhoto && <Photo src={me.aboutPhoto} alt={`Portrait of ${me.name}`} className="bubble aspect-[4/5] w-full lg:sticky lg:top-28" />}
+          <div>
+            <h2>Meet {me.name}</h2>
+            <div className="mt-7 max-w-[36em] space-y-5 text-lg">
+              <p>I am an assistant professor and speech therapist in {me.city}{isSet(yearsOfExperience) && `, with ${yearsOfExperience} years of experience`}. I hold two master's degrees, one in speech and language therapy and one in clinical psychology.</p>
+              <p>That combination matters. A child who cannot ask for help may scream instead. An adult who cannot find a word may stop joining in. I look at communication and behaviour together, so you get one plan instead of two sets of advice.</p>
+              <p>Parents are part of every plan. You will know what to practise at home, and why it helps.</p>
+            </div>
+            <ContactButtons className="mt-9" />
+            {me.aboutPhoto && <Credentials className="mt-10" />}
+          </div>
+          {!me.aboutPhoto && <Credentials />}
+        </div>
+      </Section>
+
+      <Reviews />
+
+      <Milestones />
+
+      <Section id="services" className="bg-mist">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <h2>How I can help</h2>
+            <p className="mt-5 text-lg">Each page lists the signs to look for and what therapy involves.</p>
+          </div>
+          <ul className="border-t border-line">
+            {services.map((s) => (
+              <li key={s.slug} className="border-b border-line">
+                <a href={`#/services/${s.slug}`} className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1.5 py-6 md:px-3">
+                  <h3 className="text-2xl font-bold group-hover:underline md:text-[28px]">{s.title}</h3>
+                  <ArrowRight className="row-span-2 text-brand transition-transform group-hover:translate-x-1.5" size={28} />
+                  <p className="text-[17px]">{s.short}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      <Section>
+        <h2 className="max-w-[14em]">Your first visit is a conversation, not a test</h2>
+        <ol className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map(([t, d], i) => (
+            <li key={t}><span aria-hidden="true" className="bubble flex h-16 w-[72px] items-center justify-center bg-accent font-display text-3xl font-extrabold text-brand">{i + 1}</span><h3 className="mt-6 text-2xl font-bold">{t}</h3><p className="mt-3 text-[17px]">{d}</p></li>
+          ))}
+        </ol>
+      </Section>
+
+      <section className="grid bg-tint lg:grid-cols-2">
+        <Stock name="tablet" className="h-80 w-full md:h-[460px] lg:h-full" />
+        <div className="px-4 py-16 md:px-12 md:py-24 lg:max-w-[660px] lg:px-20">
+          <h2>In {me.city}, or from your sofa</h2>
+          <h3 className="mt-9 text-2xl font-bold">In clinic</h3>
+          <p className="mt-2 text-[17px]">Face to face at {clinic}. Best for very young children, hands-on play, and anyone who finds screens difficult.</p>
+          <h3 className="mt-7 text-2xl font-bold">Online</h3>
+          <p className="mt-2 text-[17px]">By video from home. Best for parent coaching, older children, adults and families abroad. Available in {onlineCities.slice(0, -1).join(', ')}, {onlineCities.at(-1)} and anywhere else with a good connection.</p>
+          {isSet(me.onlineFee) && isSet(me.clinicFee) && <p className="mt-7 text-[17px] font-semibold">Online {me.onlineFee}. In clinic {me.clinicFee}.</p>}
+        </div>
+      </section>
+
+      {realVideos.length > 0 && (
+        <Section><h2>Watch and learn</h2><div className="mt-10 grid gap-8 md:grid-cols-2">{realVideos.map((v) => <Video key={v.id} {...v} />)}</div></Section>
+      )}
+
+      <Section id="blog">
+        <h2>Short reads for parents</h2>
+        <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <Reveal>
+            <a href={`#/blog/${lead.slug}`} className="group block">
+              <Stock name={lead.photo} className="bubble aspect-[4/3] w-full" />
+              <h3 className="mt-6 text-3xl font-bold group-hover:underline md:text-[40px]">{lead.title}</h3>
+              <p className="mt-3 text-[17px]">{lead.body[0][1]}</p>
+            </a>
+          </Reveal>
+          <ul className="space-y-6">
+            {rest.map((a) => (
+              <li key={a.slug}><a href={`#/blog/${a.slug}`} className="group flex items-center gap-5"><Stock name={a.photo} className="aspect-square w-[104px] shrink-0 rounded-[22px_22px_22px_4px]" /><h3 className="text-xl font-bold group-hover:underline md:text-[22px]">{a.title}</h3></a></li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      <Section id="faq" className="bg-mist">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <h2>Questions parents ask</h2>
+          <div className="border-t border-line">
+            {faqs.map(([q, a]) => (
+              <details key={q} className="group border-b border-line">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-xl font-bold text-brand">{q}<Plus className="shrink-0 transition-transform group-open:rotate-45" /></summary>
+                <p className="max-w-[42em] pb-6 text-[17px]">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <section id="book" className="on-dark scroll-mt-[72px]! bg-brand py-16 md:py-28 lg:scroll-mt-[85px]!">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+          <div>
+            <h2 className="text-[40px]! leading-[1.02]! md:text-[64px]!">Tell me what you’ve noticed.</h2>
+            <p className="mt-6 max-w-[30em] text-lg">You do not need a diagnosis, a referral or the right words. Write a few lines, or call if that is easier.</p>
+            <ContactButtons className="mt-8" />
+            {hasHours && <dl className="mt-10 space-y-2">{openHours.map(([d, h]) => <div key={d} className="flex gap-4"><dt className="w-44 font-bold">{d}</dt><dd>{h}</dd></div>)}</dl>}
+          </div>
+          <BookingForm />
+        </div>
+      </section>
+    </>
+  )
+}
+
+function Credentials({ className = '' }) {
+  return (
+    <dl className={`divide-y divide-line border-y border-line ${className}`}>
+      {credentials.map(([t, d]) => <div key={t} className="py-5"><dt className="font-display text-xl font-bold text-brand">{t}</dt><dd className="mt-1">{d}</dd></div>)}
+    </dl>
+  )
+}
+
+export function ReadyBar() {
+  return (
+    <div className="bubble grid items-center gap-6 bg-accent p-7 md:grid-cols-2 md:p-12">
+      <h2>Not sure where to start? Just ask.</h2>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:justify-end"><a href="#book" className="rounded-full bg-brand px-8 py-4 text-lg font-bold text-white hover:bg-brand-hover">Book a first visit</a><a href={waHref()} className="link text-lg font-semibold">WhatsApp</a></div>
+    </div>
+  )
+}
