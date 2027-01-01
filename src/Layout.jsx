@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ChevronDown, Menu, MessageCircle, Phone, Search, X } from 'lucide-react'
-import { adultServices, articles, childServices, hours, isSet, me, services } from './content.js'
+import { adultServices, articles, childServices, hours, isSet, marham, me, services } from './content.js'
 import { Logo, SocialLinks, phoneLabel, telHref, waHref } from './ui.jsx'
 
 const nav = [
@@ -165,6 +165,7 @@ function Footer() {
           <FootHead>Find Your Way</FootHead>
           <ul className="space-y-2.5">
             {[['Book a Visit', '#book'], ['Speech Milestones', '#milestones'], ['About Maria', '#about'], ['Conferences and TV', '#activities'], ['Client Reviews', '#reviews'], ['Articles', '#blog'], ['Questions', '#faq']].map(([l, h]) => <li key={h}><a className="hover:underline" href={h}>{l}</a></li>)}
+            <li><a className="hover:underline" href={marham.url} target="_blank" rel="noopener">Marham Profile</a></li>
           </ul>
         </div>
       </div>

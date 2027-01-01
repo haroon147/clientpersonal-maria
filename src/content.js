@@ -80,15 +80,53 @@ export const recognition = {
   note: 'From a post about Maria as an MS Clinical Psychology graduate, 2016–2019',
 }
 
+// Maria's profile on Marham. Update the rating and count now and then: they are
+// copied from the profile and do not change by themselves.
+export const marham = {
+  url: 'https://www.marham.pk/online-consultation/speech-therapist/lahore/asst-prof-ms-maria-ishtiaq-8756/',
+  rating: 4.6,
+  count: 379,
+  checked: 'January 2027',
+}
+
 // Real reviews, in the clients' own words, all rated "Satisfied". Leave text
-// empty for a rating with no comment.
+// empty for a rating with no comment; those are listed by name under the cards.
+// Use initials for anyone who hid their name on the original review.
 export const reviews = [
   { name: 'Araiz Ali', date: '28 November 2026', text: 'My consultation with Ms. Maria Ishtiaq was an exceptionally gratifying experience. Her professional acumen, compassionate demeanour, and nuanced understanding of speech and fluency disorders are truly commendable. I particularly appreciated her empathetic approach and the confidence she instilled throughout the consultation. Her remarkable combination of clinical expertise and interpersonal sensitivity distinguishes her as an exemplary practitioner. I wholeheartedly recommend her to anyone seeking proficient and compassionate speech therapy.' },
+  { name: "M. S. H.", date: "12 February 2025", text: "I have had an issue of stammering for the past 20 years, since childhood. I always feel shy due to this drawback in my life. I consulted Dr Maria Ishtiaq, a very wonderful doctor, I appreciate her. I have recovered much better, still going on to have treatment further. She is very kind, competent and hard-working. She guided me on the right pathway. … I consulted multiple brilliant doctors before. All disappointed me and said nothing is possible. Dr Maria made it possible. Your diagnosis is not with one doctor, you should visit, search and consult different doctors to be cured. Thanks." },
+  { name: "S. I.", date: "16 November 2024", text: "My daughter is much improved now, Alhamdulillah. She has started making sentences. Much more confident in school now. Thanks to Ms Maria." },
+  { name: "M. B.", date: "15 October 2024", text: "I'd love to share my wonderful experience with Dr. Maria. Her kindness and expertise have really helped me improve my speech skills and confidence. Her techniques are highly effective, and I've seen remarkable improvement in my speech skills. Highly recommended!" },
+  { name: "Sana", date: "", text: "My son has got his speech therapy done from Dr Maria. She helped him a lot to develop his motor skills and to overcome his speech delay. Our experience is good with the doctor. It's a great time with her. Thanks to her for her time." },
+  { name: "N. S.", date: "12 September 2024", text: "Miss Maria has a thorough knowledge about psychological issues specifically related to children. Her strategy helps the kid to learn speech in a quick way." },
+  { name: "Samina Kousar", date: "27 September 2024", text: "This was my first session so far and I have decided to proceed with her. I am very hopeful she will be helpful in solving my son's speech issues." },
+  { name: "M. S.", date: "19 November 2024", text: "Alhamdulillah, I'm satisfied with Dr. Maria as a therapist as well as a psychologist." },
   { name: 'Firdos Sajid', date: '26 December 2026', text: "She was very nice and I'm satisfied. She explained very well." },
   { name: 'Faryal Zahid', date: '14 December 2026', text: 'She made me understand the concerns I have.' },
+  { name: "Rida Babar", date: "15 November 2024", text: "It was such a satisfying experience and she put her full effort into the sessions." },
+  { name: "S. I.", date: "15 November 2024", text: "Alhamdulillah, we are appreciating marked improvement in her speech and confidence. She is now trying to make sentences." },
+  { name: "Ayeza", date: "1 December 2024", text: "She is really competent and helpful. Highly recommended." },
+  { name: "Fatima Imran", date: "24 January 2025", text: "Consultation session with the doctor went very well." },
+  { name: "Ayeza", date: "20 November 2024", text: "Good support and guidance." },
+  { name: "A.", date: "1 December 2024", text: "She is really caring and helpful. Highly recommended." },
+  { name: "Shabbir Ahmad", date: "15 December 2024", text: "Overall very good." },
+  { name: "Ayeza", date: "1 December 2024", text: "She is helpful and caring. Highly recommended." },
+  { name: "Nusrullah Khan", date: "20 December 2024", text: "Good." },
+  { name: "Izhaan", date: "15 January 2025", text: "Very good app and initiative, so convenient. Very good step taken to facilitate people who can consult doctors online." },
   { name: 'Nimra Khan', date: '3 December 2026', text: '' },
   { name: 'H.A', date: '22 November 2026', text: '' },
   { name: 'Taifoor Nawaz Khan', date: '21 November 2026', text: '' },
+  { name: "Subha Munawar", date: "5 February 2025", text: "" },
+  { name: "Abdul Bais", date: "24 October 2024", text: "" },
+  { name: "Nadia", date: "22 October 2024", text: "" },
+  { name: "Azka Arif", date: "18 October 2024", text: "" },
+  { name: "Awais Ali", date: "13 October 2024", text: "" },
+  { name: "Nadia", date: "10 October 2024", text: "" },
+  { name: "Muhammad Musa Waheed", date: "5 October 2024", text: "" },
+  { name: "Eman", date: "1 October 2024", text: "" },
+  { name: "Rayyan", date: "16 September 2024", text: "" },
+  { name: "Sehar Bilal", date: "11 September 2024", text: "" },
+  { name: "Maha Basharat", date: "10 September 2024", text: "" },
 ]
 
 // id is the part after "watch?v=" in a YouTube link.

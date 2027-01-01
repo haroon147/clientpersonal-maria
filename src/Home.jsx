@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, BadgeCheck, Check, ChevronLeft, ChevronRight, Play, Plus } from 'lucide-react'
-import { activities, adultServices, articles, childServices, credentials, faqs, hours, isSet, me, milestones, onlineCities, recognition, reviews, steps, videos, yearsOfExperience } from './content.js'
+import { ArrowRight, BadgeCheck, Check, ChevronLeft, ChevronRight, Play, Plus, Star } from 'lucide-react'
+import { activities, adultServices, articles, childServices, credentials, faqs, hours, isSet, marham, me, milestones, onlineCities, recognition, reviews, steps, videos, yearsOfExperience } from './content.js'
 import { clinic, ContactButtons, Photo, Reveal, SocialLinks, Stock, waHref } from './ui.jsx'
 
 const field = 'mt-1.5 w-full rounded-xl border border-line bg-mist px-4 text-base text-ink'
@@ -219,17 +219,27 @@ const Satisfied = ({ className = '' }) => (
 
 function ReviewCard({ review: r, color }) {
   const [open, setOpen] = useState(false)
-  const long = r.text.length > 130
+  const long = r.text.length > 150
   return (
     <li className="bubble flex w-[86%] shrink-0 snap-start flex-col bg-white p-6 sm:w-[calc(50%-10px)] xl:w-[calc(33.333%-14px)]">
       <div className="flex items-center gap-3.5">
         <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-bold text-white" style={{ background: color }}>{r.name[0]}</span>
-        <div className="min-w-0"><b className="block text-[17px] leading-snug text-brand">{r.name}</b><span className="text-[15px]">{r.date}</span></div>
+        <div className="min-w-0"><b className="block text-[17px] leading-snug text-brand">{r.name}</b>{r.date && <span className="text-[15px]">{r.date}</span>}</div>
       </div>
       <Satisfied className="mt-4" />
-      <p className={`mt-3 ${long && !open ? 'line-clamp-4' : ''} ${r.text ? '' : 'text-[#525252]'}`}>{r.text || 'Rated without a written comment.'}</p>
-      {long && <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`${open ? 'Read less' : 'Read more'} of the review by ${r.name}`} className="link mt-3 self-start font-semibold">{open ? 'Read less' : 'Read more'}</button>}
+      <p className={`mt-3 ${long && !open ? 'line-clamp-4' : ''}`}>{r.text}</p>
+      {long && <button onClick={() => setOpen(!open)} aria-expanded={open} className="link mt-3 self-start font-semibold">{open ? 'Read less' : 'Read more'}</button>}
     </li>
+  )
+}
+
+function Stars({ rating }) {
+  const row = (className) => <span className={`flex w-max gap-1 ${className}`}>{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={28} fill="currentColor" strokeWidth={0} />)}</span>
+  return (
+    <div role="img" aria-label={`${rating} out of 5 stars`} className="relative mx-auto mt-3 w-max">
+      {row('text-brand/20')}
+      <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${(rating / 5) * 100}%` }}>{row('text-[#d97706]')}</span>
+    </div>
   )
 }
 
@@ -245,29 +255,38 @@ function Reviews() {
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
   }, [])
-  if (!reviews.length) return null
-  const slide = (dir) => track.current.scrollBy({ left: dir * (track.current.firstElementChild.offsetWidth + 20) })
+  const written = reviews.filter((r) => r.text)
+  const ratings = reviews.filter((r) => !r.text)
+  if (!written.length) return null
+  const slide = (dir) => track.current.scrollBy({ left: dir * (track.current.clientWidth + 20) })
   const arrow = 'absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-brand shadow-lg hover:bg-tint sm:flex'
   return (
     <Section id="reviews" className="bg-blush">
       <h2>What Clients Say</h2>
       <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-10">
         <div className="text-center">
-          <BadgeCheck size={64} strokeWidth={1.75} className="mx-auto text-whatsapp" aria-hidden="true" />
-          <p className="mt-2 font-display text-[32px] leading-tight font-extrabold text-brand">Satisfied</p>
-          <p className="mt-2 text-[17px]">Based on <b>{reviews.length} reviews</b><br />from video consultations</p>
+          <p className="font-display text-[56px] leading-none font-extrabold text-brand">{marham.rating}</p>
+          <Stars rating={marham.rating} />
+          <p className="mt-3 text-[17px]">Based on <b>{marham.count} reviews</b> on Marham</p>
+          <p className="text-sm">As of {marham.checked}</p>
+          <a href={marham.url} target="_blank" rel="noopener" className="link mt-3 inline-block font-semibold">See All on Marham</a>
         </div>
         <div className="relative">
           {view.left > 0.01 && <button onClick={() => slide(-1)} aria-label="Previous reviews" className={`${arrow} -left-4 lg:-left-7`}><ChevronLeft /></button>}
           <ul ref={track} onScroll={measure} tabIndex={0} aria-label="Client reviews" className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth [scrollbar-width:none] motion-reduce:scroll-auto">
-            {reviews.map((r, i) => <ReviewCard key={r.name} review={r} color={avatarColors[i % avatarColors.length]} />)}
+            {written.map((r, i) => <ReviewCard key={i} review={r} color={avatarColors[i % avatarColors.length]} />)}
           </ul>
-          {view.left + view.width < 0.99 && <button onClick={() => slide(1)} aria-label="More reviews" className={`${arrow} -right-4`}><ChevronRight /></button>}
+          {view.left + view.width < 0.99 && <button onClick={() => slide(1)} aria-label="More reviews" className={`${arrow} -right-4 min-[1360px]:-right-7`}><ChevronRight /></button>}
           <div aria-hidden="true" className="mx-auto mt-6 h-1 w-40 overflow-hidden rounded-full bg-brand/15">
             <div className="h-full rounded-full bg-brand" style={{ width: `${view.width * 100}%`, marginLeft: `${view.left * 100}%` }} />
           </div>
         </div>
       </div>
+      {ratings.length > 0 && (
+        <p className="mt-12 border-t border-brand/20 pt-6">
+          <b className="text-brand">{ratings.length} more “Satisfied” ratings without a comment:</b> {[...new Set(ratings.map((r) => r.name))].join(', ')}.
+        </p>
+      )}
     </Section>
   )
 }
@@ -413,6 +432,7 @@ export default function Home() {
             <h2 className="text-[40px]! leading-[1.02]! md:text-[64px]!">Tell Me What You’ve Noticed.</h2>
             <p className="mt-6 max-w-[30em] text-lg">You do not need a diagnosis, a referral or the right words. Write a few lines, or call if that is easier.</p>
             <ContactButtons className="mt-8" />
+            <p className="mt-6 text-[17px]">You can also <a className="link font-semibold" href={marham.url} target="_blank" rel="noopener">book through Marham</a>.</p>
             {hasHours && <dl className="mt-10 space-y-2">{openHours.map(([d, h]) => <div key={d} className="flex gap-4"><dt className="w-44 font-bold">{d}</dt><dd>{h}</dd></div>)}</dl>}
           </div>
           <BookingForm />
