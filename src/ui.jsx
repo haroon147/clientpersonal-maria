@@ -66,7 +66,7 @@ export function Logo({ light }) {
   const color = light ? 'text-white' : 'text-brand'
   return (
     <span className="flex items-center gap-2.5">
-      <img src={`${base}favicon.svg`} alt="" width="46" height="46" className={light ? "rounded-xl bg-white p-1" : ""} />
+      <img src={base + me.logoPhoto} alt="" width="56" height="56" className={`size-[52px] rounded-[50%_50%_50%_6px] border-2 object-cover lg:size-14 ${light ? 'border-white' : 'border-accent'}`} />
       <span className="leading-none">
         <span className={`block font-display text-xl font-bold ${color}`}>{me.name}</span>
         <span className={`mt-1 block text-[12px] font-semibold ${color}`}>{me.title}</span>
