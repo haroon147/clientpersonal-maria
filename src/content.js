@@ -40,7 +40,12 @@ export const credentials = [
   ['MS, Clinical Psychology', 'Postgraduate training in emotional, behavioural and psychological difficulties.'],
   ['BS, Applied Psychology', 'A foundation in how people learn, think and behave.'],
   ['Board Certified', 'Board Certified Pediatric Assessment Language Therapist.'],
-  ['Professional Memberships', 'Australia and New Zealand: 19165. American Association: C2405069695. Pakistan Association: 197.'],
+  ['Professional Memberships', [
+    'Psychological Society of Ireland: M14206',
+    'Australia and New Zealand: 19165',
+    'American Association: C2405069695',
+    'Pakistan Association: 197',
+  ]],
 ]
 
 // Conferences, television and other professional activities. Photos live in
@@ -58,7 +63,9 @@ export const activities = [
   },
   {
     title: 'On Television with Juggun Kazim',
-    text: 'I joined Juggun Kazim’s show as a guest.',
+    text: 'I was a guest on Juggun Kazim’s show, Morning @ Home, on PTV Home. Press play to watch a short clip.',
+    // A YouTube Short: id is the part after "/shorts/", poster is its still image.
+    short: { id: '84YCuRT9WxU', poster: 'tv-clip.jpg', title: 'Maria Ishtiaq on PTV Home with Juggun Kazim' },
     photos: [
       { file: 'tv-group.jpg', shape: 'wide', alt: 'Maria Ishtiaq, second from left, with the host and other guests on the television set', caption: 'With the host and fellow guests' },
       { file: 'tv-studio.jpg', shape: 'tall', alt: 'Maria Ishtiaq with the show’s host in the studio', caption: 'In the studio' },

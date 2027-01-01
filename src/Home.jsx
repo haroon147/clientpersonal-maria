@@ -134,24 +134,43 @@ function Milestones() {
 // Widths follow each photo's shape, so photos in a row end up the same height.
 const shapes = { tall: ['aspect-[4/5]', 'md:flex-[0.8]'], wide: ['aspect-[3/2]', 'md:flex-[1.5]'], poster: ['aspect-[9/5]', 'md:flex-[1.8]'] }
 
+function PhotoRow({ photos }) {
+  return (
+    <div className="mt-8 flex flex-col gap-6 md:flex-row">
+      {photos.map((p) => (
+        <figure key={p.file} className={`min-w-0 ${shapes[p.shape][1]}`}>
+          <Photo src={`activities/${p.file}`} alt={p.alt} lazy className={`bubble w-full object-top ${shapes[p.shape][0]}`} />
+          <figcaption className="mt-3 text-[15px]">{p.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
 function Activities() {
   return (
     <Section id="activities" className="bg-mist">
       <h2>Beyond the Clinic</h2>
       {activities.map((a) => (
-        <article key={a.title} className="mt-12 md:mt-16">
-          <div className="grid gap-x-16 gap-y-4 lg:grid-cols-2">
-            <h3 className="text-[28px] font-bold md:text-[34px]">{a.title}</h3>
-            <p className="text-[17px]">{a.text}</p>
-          </div>
-          <div className="mt-8 flex flex-col gap-6 md:flex-row">
-            {a.photos.map((p) => (
-              <figure key={p.file} className={`min-w-0 ${shapes[p.shape][1]}`}>
-                <Photo src={`activities/${p.file}`} alt={p.alt} lazy className={`bubble w-full object-top ${shapes[p.shape][0]}`} />
-                <figcaption className="mt-3 text-[15px]">{p.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+        <article key={a.title} className="mt-12 md:mt-20">
+          {a.short ? (
+            <div className="grid items-center gap-8 md:grid-cols-[minmax(0,.42fr)_1fr] lg:gap-14">
+              <Video {...a.short} className="mx-auto aspect-[9/16] max-w-[380px]" />
+              <div>
+                <h3 className="text-[28px] font-bold md:text-[34px]">{a.title}</h3>
+                <p className="mt-4 text-[17px]">{a.text}</p>
+                <PhotoRow photos={a.photos} />
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="grid gap-x-16 gap-y-4 lg:grid-cols-2">
+                <h3 className="text-[28px] font-bold md:text-[34px]">{a.title}</h3>
+                <p className="text-[17px]">{a.text}</p>
+              </div>
+              <PhotoRow photos={a.photos} />
+            </>
+          )}
         </article>
       ))}
       <figure className="mt-16 border-t border-line pt-12">
@@ -187,14 +206,15 @@ function Reviews() {
   )
 }
 
-function Video({ id, title }) {
+function Video({ id, title, poster, className = 'aspect-video' }) {
   const [on, setOn] = useState(false)
-  const box = 'bubble relative aspect-video w-full overflow-hidden bg-brand'
-  if (on) return <iframe className={box} src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`} title={title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+  const box = `bubble relative w-full overflow-hidden bg-brand ${className}`
+  if (on) return <iframe className={box} src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`} title={title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+  const still = 'absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]'
   return (
-    <button className={box} onClick={() => setOn(true)} aria-label={`Play: ${title}`}>
-      <img src={`https://img.youtube.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="absolute inset-0 size-full object-cover opacity-75" />
-      <Play size={52} fill="currentColor" className="relative mx-auto text-white" />
+    <button className={`group block ${box}`} onClick={() => setOn(true)} aria-label={`Play video: ${title}`}>
+      {poster ? <Photo src={`activities/${poster}`} alt="" lazy className={still} /> : <img src={`https://img.youtube.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className={still} />}
+      <span className="absolute top-1/2 left-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-brand shadow-lg group-hover:bg-accent-hover"><Play size={34} fill="currentColor" className="ml-1" /></span>
     </button>
   )
 }
@@ -332,7 +352,7 @@ export default function Home() {
 function Credentials({ className = '' }) {
   return (
     <dl className={`divide-y divide-line border-y border-line ${className}`}>
-      {credentials.map(([t, d]) => <div key={t} className="py-5"><dt className="font-display text-xl font-bold text-brand">{t}</dt><dd className="mt-1">{d}</dd></div>)}
+      {credentials.map(([t, d]) => <div key={t} className="py-5"><dt className="font-display text-xl font-bold text-brand">{t}</dt>{[d].flat().map((line) => <dd key={line} className="mt-1">{line}</dd>)}</div>)}
     </dl>
   )
 }
