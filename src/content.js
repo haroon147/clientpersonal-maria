@@ -80,8 +80,8 @@ export const recognition = {
   note: 'From a post about Maria as an MS Clinical Psychology graduate, 2016–2019',
 }
 
-// Real reviews, in the clients' own words. Leave text empty for a rating with
-// no comment. The first review with text is shown large.
+// Real reviews, in the clients' own words, all rated "Satisfied". Leave text
+// empty for a rating with no comment.
 export const reviews = [
   { name: 'Araiz Ali', date: '28 November 2026', text: 'My consultation with Ms. Maria Ishtiaq was an exceptionally gratifying experience. Her professional acumen, compassionate demeanour, and nuanced understanding of speech and fluency disorders are truly commendable. I particularly appreciated her empathetic approach and the confidence she instilled throughout the consultation. Her remarkable combination of clinical expertise and interpersonal sensitivity distinguishes her as an exemplary practitioner. I wholeheartedly recommend her to anyone seeking proficient and compassionate speech therapy.' },
   { name: 'Firdos Sajid', date: '26 December 2026', text: "She was very nice and I'm satisfied. She explained very well." },

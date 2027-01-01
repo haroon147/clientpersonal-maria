@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { ArrowRight, Check, Play, Plus } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, BadgeCheck, Check, ChevronLeft, ChevronRight, Play, Plus } from 'lucide-react'
 import { activities, adultServices, articles, childServices, credentials, faqs, hours, isSet, me, milestones, onlineCities, recognition, reviews, steps, videos, yearsOfExperience } from './content.js'
 import { clinic, ContactButtons, Photo, Reveal, SocialLinks, Stock, waHref } from './ui.jsx'
 
@@ -211,27 +211,63 @@ function Activities() {
   )
 }
 
-function Review({ review: r, large, className }) {
+const avatarColors = ['#0b4745', '#b4456a', '#1f5f9e', '#8a4b0f', '#5b3f8c', '#2f6b3a']
+
+const Satisfied = ({ className = '' }) => (
+  <span className={`inline-flex items-center gap-1.5 font-bold text-whatsapp ${className}`}><BadgeCheck size={20} aria-hidden="true" />Satisfied</span>
+)
+
+function ReviewCard({ review: r, color }) {
+  const [open, setOpen] = useState(false)
+  const long = r.text.length > 130
   return (
-    <figure className={className}>
-      <blockquote className={`bubble bg-white ${large ? 'p-8 text-xl md:p-11 md:text-2xl md:leading-[1.5]' : 'p-8 text-xl'}`}>“{r.text}”</blockquote>
-      <figcaption className="mt-4 pl-2"><b className="text-brand">{r.name}</b><span className="block text-[15px]">Video consultation, {r.date}</span></figcaption>
-    </figure>
+    <li className="bubble flex w-[86%] shrink-0 snap-start flex-col bg-white p-6 sm:w-[calc(50%-10px)] xl:w-[calc(33.333%-14px)]">
+      <div className="flex items-center gap-3.5">
+        <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-bold text-white" style={{ background: color }}>{r.name[0]}</span>
+        <div className="min-w-0"><b className="block text-[17px] leading-snug text-brand">{r.name}</b><span className="text-[15px]">{r.date}</span></div>
+      </div>
+      <Satisfied className="mt-4" />
+      <p className={`mt-3 ${long && !open ? 'line-clamp-4' : ''} ${r.text ? '' : 'text-[#525252]'}`}>{r.text || 'Rated without a written comment.'}</p>
+      {long && <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`${open ? 'Read less' : 'Read more'} of the review by ${r.name}`} className="link mt-3 self-start font-semibold">{open ? 'Read less' : 'Read more'}</button>}
+    </li>
   )
 }
 
 function Reviews() {
-  const [first, ...others] = reviews.filter((r) => isSet(r.text))
-  const ratings = reviews.filter((r) => !r.text).map((r) => r.name)
-  if (!first) return null
+  const track = useRef(null)
+  const [view, setView] = useState({ left: 0, width: 1 }) // share of the track in view
+  const measure = () => {
+    const el = track.current
+    if (el) setView({ left: el.scrollLeft / el.scrollWidth, width: el.clientWidth / el.scrollWidth })
+  }
+  useEffect(() => {
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [])
+  if (!reviews.length) return null
+  const slide = (dir) => track.current.scrollBy({ left: dir * (track.current.firstElementChild.offsetWidth + 20) })
+  const arrow = 'absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-brand shadow-lg hover:bg-tint sm:flex'
   return (
     <Section id="reviews" className="bg-blush">
       <h2>What Clients Say</h2>
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
-        <Review review={first} large />
-        <div className="space-y-10">{others.map((r) => <Review key={r.name} review={r} />)}</div>
+      <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-10">
+        <div className="text-center">
+          <BadgeCheck size={64} strokeWidth={1.75} className="mx-auto text-whatsapp" aria-hidden="true" />
+          <p className="mt-2 font-display text-[32px] leading-tight font-extrabold text-brand">Satisfied</p>
+          <p className="mt-2 text-[17px]">Based on <b>{reviews.length} reviews</b><br />from video consultations</p>
+        </div>
+        <div className="relative">
+          {view.left > 0.01 && <button onClick={() => slide(-1)} aria-label="Previous reviews" className={`${arrow} -left-4 lg:-left-7`}><ChevronLeft /></button>}
+          <ul ref={track} onScroll={measure} tabIndex={0} aria-label="Client reviews" className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth [scrollbar-width:none] motion-reduce:scroll-auto">
+            {reviews.map((r, i) => <ReviewCard key={r.name} review={r} color={avatarColors[i % avatarColors.length]} />)}
+          </ul>
+          {view.left + view.width < 0.99 && <button onClick={() => slide(1)} aria-label="More reviews" className={`${arrow} -right-4`}><ChevronRight /></button>}
+          <div aria-hidden="true" className="mx-auto mt-6 h-1 w-40 overflow-hidden rounded-full bg-brand/15">
+            <div className="h-full rounded-full bg-brand" style={{ width: `${view.width * 100}%`, marginLeft: `${view.left * 100}%` }} />
+          </div>
+        </div>
       </div>
-      {ratings.length > 0 && <p className="mt-10 text-[17px]">{new Intl.ListFormat('en').format(ratings)} also rated their consultation “Satisfied”.</p>}
     </Section>
   )
 }
