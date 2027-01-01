@@ -34,6 +34,15 @@ export function ContactButtons({ className = '' }) {
   )
 }
 
+const social = [['YouTube', me.youtube], ['Instagram', me.instagram], ['TikTok', me.tiktok], ['Facebook', me.facebook]].filter(([, url]) => url)
+
+export const SocialLinks = ({ className = '' }) => social.length > 0 && (
+  <p className={`flex flex-wrap gap-x-5 gap-y-2 ${className}`}>
+    <span>Follow Maria:</span>
+    {social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noopener" className="link font-semibold">{label}</a>)}
+  </p>
+)
+
 export const Photo = ({ src, alt, className = '' }) => <img src={base + src} alt={alt} className={`object-cover ${className}`} />
 
 // Public-domain (CC0) photos in /public/photos. The people shown are models.

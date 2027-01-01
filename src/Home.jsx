@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { ArrowRight, Check, Play, Plus } from 'lucide-react'
 import { articles, credentials, faqs, hours, isSet, me, milestones, onlineCities, reviews, services, steps, videos, yearsOfExperience } from './content.js'
-import { clinic, ContactButtons, Photo, Reveal, Stock, waHref } from './ui.jsx'
+import { clinic, ContactButtons, Photo, Reveal, SocialLinks, Stock, waHref } from './ui.jsx'
 
 const field = 'mt-1.5 w-full rounded-xl border border-line bg-mist px-4 text-base text-ink'
 
@@ -193,6 +193,7 @@ export default function Home() {
               <p>Parents are part of every plan. You will know what to practise at home, and why it helps.</p>
             </div>
             <ContactButtons className="mt-9" />
+            <SocialLinks className="mt-6 text-[17px]" />
             {me.aboutPhoto && <Credentials className="mt-10" />}
           </div>
           {!me.aboutPhoto && <Credentials />}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu, MessageCircle, Phone, Search, X } from 'lucide-react'
 import { articles, hours, isSet, me, services } from './content.js'
-import { Logo, phoneLabel, telHref, waHref } from './ui.jsx'
+import { Logo, SocialLinks, phoneLabel, telHref, waHref } from './ui.jsx'
 
 const nav = [
   ['Services', null],
@@ -126,7 +126,6 @@ function Header() {
 const FootHead = (p) => <h3 className="mb-[18px] text-[13px] font-bold tracking-[.09em] uppercase" {...p} />
 
 function Footer() {
-  const social = [['YouTube', me.youtube], ['Instagram', me.instagram], ['Facebook', me.facebook]].filter(([, u]) => u)
   return (
     <footer className="on-dark bg-brand-hover text-[15px]">
       <div className="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
@@ -141,6 +140,7 @@ function Footer() {
           <FootHead>Sessions</FootHead>
           {hours.some(([, h]) => isSet(h) && h !== 'Closed') && <dl>{hours.filter(([, h]) => isSet(h)).map(([d, h]) => <div key={d} className="mb-3.5"><dt>{d}</dt><dd>{h}</dd></div>)}</dl>}
           <p>In clinic in {me.city}, and online across {me.country} and abroad.</p>
+          <SocialLinks className="mt-6" />
         </div>
         <div>
           <FootHead>Services</FootHead>
@@ -160,7 +160,6 @@ function Footer() {
             <a className="hover:underline" href="#/privacy">Privacy Policy</a>
             <a className="hover:underline" href="#/disclaimer">Disclaimer</a>
           </div>
-          {social.length > 0 && <div className="flex flex-wrap gap-3">{social.map(([l, u]) => <a key={l} href={u} className="rounded-full bg-accent px-4 py-2 font-semibold text-brand hover:bg-accent-hover">{l}</a>)}</div>}
         </div>
       </div>
     </footer>

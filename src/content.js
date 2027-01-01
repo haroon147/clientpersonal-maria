@@ -20,8 +20,10 @@ export const me = {
   aboutPhoto: 'maria-ishtiaq.jpg', // a file in /public
   onlineFee: '[online fee]',
   clinicFee: '[clinic fee]',
-  youtube: '', // full links; empty ones are hidden
-  instagram: '',
+  // Full links; empty ones are hidden.
+  youtube: 'https://www.youtube.com/@mariaishtiaq1051',
+  instagram: 'https://www.instagram.com/autismhubpk/',
+  tiktok: 'https://www.tiktok.com/@speechbehavior.the',
   facebook: '',
 }
 
