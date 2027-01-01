@@ -96,7 +96,8 @@ export const videos = [
   { id: '', title: '[Your second video title]' },
 ]
 
-export const services = [
+// Shown as two groups: children's services, then adult services.
+export const childServices = [
   {
     slug: 'speech-delay', photo: 'toddler', title: 'Speech and Language Delay',
     short: 'For children who are late to talk, use few words, or find it hard to follow what is said to them.',
@@ -106,9 +107,9 @@ export const services = [
   },
   {
     slug: 'speech-sounds', photo: 'father', title: 'Speech Sounds and Clarity',
-    short: 'For children and adults whose speech is hard to understand, or who struggle with particular sounds.',
+    short: 'For children whose speech is hard to understand, or who struggle with particular sounds.',
     intro: 'Many sound errors are a normal part of learning to talk, and some last longer than expected. Assessment shows which sounds need help and which are still developing on schedule.',
-    signs: ['People outside the family often cannot understand', 'Sounds are left out or swapped', 'A lisp, or difficulty with sounds such as r, s or k', 'Avoiding talking in class or at work'],
+    signs: ['People outside the family often cannot understand', 'Sounds are left out or swapped', 'A lisp, or difficulty with sounds such as r, s or k', 'Avoiding talking in class'],
     help: ['A full check of speech sounds', 'Step-by-step practice from single sounds to conversation', 'Short home practice that fits into a few minutes a day'],
   },
   {
@@ -126,19 +127,11 @@ export const services = [
     help: ['Communication goals built on personal interests', 'Visual supports and predictable routines', 'Signs, pictures or a speech device where these help'],
   },
   {
-    slug: 'stuttering', photo: 'laugh', title: 'Stuttering and Fluency',
-    short: 'For repeated sounds, blocks and the worry that comes with them, in children, teenagers and adults.',
-    intro: 'Stuttering is not caused by nervousness or poor parenting. Therapy works on easier speaking and, just as importantly, on feeling free to talk.',
+    slug: 'stuttering', photo: 'laugh', title: 'Stammering in Children and Teenagers',
+    short: 'For repeated sounds, getting stuck on words, and the worry that comes with them.',
+    intro: 'Stammering, also called stuttering, is not caused by nervousness or poor parenting. Therapy works on easier speaking and, just as importantly, on feeling free to talk.',
     signs: ['Repeating sounds or parts of words', 'Stretching sounds or getting stuck', 'Tension in the face or body when speaking', 'Avoiding words, calls or situations'],
-    help: ['Advice for parents of young children on how to respond', 'Techniques for easing tension while speaking', 'Confidence building for school, interviews and phone calls'],
-  },
-  {
-    slug: 'adult-speech', title: 'Adult Speech After Stroke',
-    short: 'Rebuilding communication after a stroke or brain injury, with family members involved from the start.',
-    intro: 'A stroke can affect finding words, understanding, reading, or the clarity of speech. Therapy targets the skills that matter most to the person and gives the family better ways to communicate meanwhile.',
-    signs: ['Difficulty finding words', 'Slurred or weak speech', 'Trouble understanding conversation', 'Changes in reading or writing'],
-    help: ['Assessment of speech, understanding, reading and writing', 'Practice built on real conversations and daily needs', 'Coaching for family members'],
-    note: 'Sudden slurred speech, facial drooping or weakness on one side is an emergency. Go to the nearest hospital straight away.',
+    help: ['Advice for parents of young children on how to respond', 'Techniques for easing tension while speaking', 'Confidence building for school and friendships'],
   },
   {
     slug: 'attention-adhd', photo: 'drawing', title: 'Attention and ADHD Support',
@@ -147,6 +140,48 @@ export const services = [
     signs: ['Needing instructions repeated many times', 'Leaving tasks unfinished', 'Interrupting or acting before thinking', 'Difficulty waiting or taking turns'],
     help: ['Clear routines and visual reminders', 'Listening and turn-taking skills', 'Strategies shared with teachers'],
     note: 'ADHD is diagnosed by a suitably qualified doctor or psychologist. Therapy can work alongside that assessment.',
+  },
+]
+
+export const adultServices = [
+  {
+    slug: 'adult-stammering', title: 'Adult Stammering',
+    short: 'For adults who stammer, whether it began in childhood or has become harder to manage lately.',
+    intro: 'Stammering, also called stuttering, can affect work, phone calls and relationships. It is not a sign of low ability or weak nerves. Therapy aims for easier speaking and less fear of speaking, not perfect fluency.',
+    signs: ['Repeating or stretching sounds', 'Getting stuck with no sound coming out', 'Swapping words to avoid a difficult one', 'Avoiding calls, meetings or introductions'],
+    help: ['A discussion of when and where stammering affects you', 'Techniques for speaking with less tension', 'Step-by-step practice for calls, interviews and presentations'],
+    note: 'If stammering starts suddenly in adulthood, see a doctor first so that a medical cause can be checked.',
+  },
+  {
+    slug: 'aphasia', title: 'Aphasia',
+    short: 'For difficulty finding words, understanding, reading or writing after a stroke or brain injury.',
+    intro: 'Aphasia affects language, not intelligence. A person often knows exactly what they want to say but cannot find the words. Therapy works on the skills that matter most in daily life and gives the family better ways to communicate meanwhile.',
+    signs: ['Difficulty finding the right word', 'Using the wrong word or sound', 'Trouble following conversation', 'Changes in reading or writing'],
+    help: ['Assessment of speaking, understanding, reading and writing', 'Practice built on real conversations and daily needs', 'Coaching for family members, with pictures or gestures where these help'],
+    note: 'Sudden trouble speaking, facial drooping or weakness on one side is an emergency. Go to the nearest hospital straight away.',
+  },
+  {
+    slug: 'parkinsons', title: 'Parkinson’s Speech and Voice',
+    short: 'For a voice that has become quiet, flat or unclear because of Parkinson’s disease.',
+    intro: 'Parkinson’s can make a voice softer and speech faster or less clear. Often the person feels they are speaking normally while others struggle to hear. Regular practice can help keep communication going.',
+    signs: ['People often ask you to repeat yourself', 'A soft, hoarse or flat voice', 'Mumbled or rushed speech', 'Joining in less at home or with friends'],
+    help: ['Exercises for a stronger, clearer voice', 'Strategies for pacing speech and being heard in groups', 'A home practice routine, with family support'],
+    note: 'Therapy works alongside treatment from your neurologist. Tell your doctor promptly about any coughing or choking when eating or drinking.',
+  },
+  {
+    slug: 'adult-articulation', title: 'Articulation and Clear Speech',
+    short: 'For adults who find certain sounds difficult, or who are often asked to repeat themselves.',
+    intro: 'Some speech sound difficulties last from childhood into adult life. It is not too late to work on them. An accent is not a speech problem, so therapy focuses only on what you would like to change.',
+    signs: ['A lisp, or difficulty with sounds such as r, s or l', 'Speech that others find unclear', 'Losing clarity when speaking quickly', 'Feeling self-conscious at work or in public'],
+    help: ['A check of each speech sound', 'Practice from single sounds to everyday conversation', 'Short exercises that fit around work'],
+  },
+  {
+    slug: 'slurred-speech', title: 'Slurred Speech (Dysarthria)',
+    short: 'For slurred, slow or weak speech after a stroke, head injury or neurological condition.',
+    intro: 'Dysarthria happens when the muscles used for speaking are weak or hard to control. The person knows the words, but they come out unclear. Therapy helps make speech easier to understand.',
+    signs: ['Slurred or mumbled speech', 'Speech that is unusually slow or quiet', 'Running out of breath while talking', 'Strangers finding it hard to understand'],
+    help: ['Assessment of breathing, voice and speech movements', 'Strategies for clearer speech, such as pacing and phrasing', 'Other ways to communicate when speech is very difficult'],
+    note: 'Sudden slurred speech, facial drooping or weakness on one side is an emergency. Go to the nearest hospital straight away.',
   },
   {
     slug: 'voice', title: 'Voice Therapy',
@@ -157,6 +192,8 @@ export const services = [
     note: 'If hoarseness lasts more than three weeks, see an ENT doctor before starting voice therapy.',
   },
 ]
+
+export const services = [...childServices, ...adultServices]
 
 // Based on the CDC "Learn the Signs. Act Early." checklists: things most
 // children (75% or more) do by each age.
@@ -180,6 +217,7 @@ export const faqs = [
   ['How much does a session cost?', isSet(me.onlineFee) && isSet(me.clinicFee)
     ? `An online consultation is ${me.onlineFee} and an in-clinic consultation is ${me.clinicFee}.`
     : 'Send a message on WhatsApp and you will get the current fees for online and in-clinic sessions before you book.'],
+  ['Do you see adults as well as children?', 'Yes. Adults come for stammering, aphasia, Parkinson’s, slurred speech, articulation and voice difficulties. You can book for yourself or for a family member.'],
   ['At what age should my child see a speech therapist?', 'There is no minimum age for asking. If your child is not using words by 18 months, is not joining words by two, or has lost words they once used, arrange an assessment now. Early advice does no harm, even if your child turns out to be on track.'],
   ['Does speaking two languages cause speech delay?', 'No. Growing up with two or more languages does not cause a speech or language delay. Please keep using the language you are most comfortable in with your child.'],
   ['How long does therapy take?', 'It depends on the difficulty, the goals, and how often practice happens at home. After the assessment you will get an honest estimate, and progress is reviewed regularly.'],

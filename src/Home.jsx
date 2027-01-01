@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { ArrowRight, Check, Play, Plus } from 'lucide-react'
-import { activities, articles, credentials, faqs, hours, isSet, me, milestones, onlineCities, recognition, reviews, services, steps, videos, yearsOfExperience } from './content.js'
+import { activities, adultServices, articles, childServices, credentials, faqs, hours, isSet, me, milestones, onlineCities, recognition, reviews, steps, videos, yearsOfExperience } from './content.js'
 import { clinic, ContactButtons, Photo, Reveal, SocialLinks, Stock, waHref } from './ui.jsx'
 
 const field = 'mt-1.5 w-full rounded-xl border border-line bg-mist px-4 text-base text-ink'
@@ -24,7 +24,7 @@ function BookingForm() {
       setStatus('Booking is not connected yet. Add a WhatsApp number in src/content.js.')
       return
     }
-    const text = `Hello, I would like to book an appointment.\n\nName: ${d.name}\nPhone: ${d.phone}\nCity: ${d.city}\nSession: ${d.session}\n\n${d.message}`
+    const text = `Hello, I would like to book an appointment.\n\nName: ${d.name}\nPhone: ${d.phone}\nCity: ${d.city}\nSession: ${d.session}\nFor: ${d.patient}\n\n${d.message}`
     const url = waHref(text)
     setChat(url)
     setStatus('Your message is ready. Press Send in WhatsApp to finish your booking.')
@@ -42,6 +42,10 @@ function BookingForm() {
         <label className="block text-[15px] font-semibold">
           Type of Session
           <select name="session" className={`${field} h-[54px]`}><option>In Clinic</option><option>Online</option><option>Not Sure Yet</option></select>
+        </label>
+        <label className="block text-[15px] font-semibold sm:col-span-2">
+          Who Is the Session For?
+          <select name="patient" className={`${field} h-[54px]`}><option>My Child</option><option>Myself</option><option>An Adult in My Family</option></select>
         </label>
         <label className="block text-[15px] font-semibold sm:col-span-2">
           What would you like help with?
@@ -95,6 +99,32 @@ function Path({ photo, focus, quote, text, href, cta, className }) {
         <span className="mt-8 inline-flex items-center gap-2 text-lg font-bold text-brand underline decoration-2 underline-offset-[6px]">{cta}<ArrowRight size={20} className="transition-transform group-hover:translate-x-1" /></span>
       </div>
     </a>
+  )
+}
+
+function Adults() {
+  return (
+    <Section id="adults" className="bg-accent">
+      <div className="grid gap-x-16 gap-y-5 lg:grid-cols-2 lg:items-end">
+        <h2>Speech Therapy for Adults</h2>
+        <p className="text-lg">Speech can change at any age, and some difficulties never fully went away. Come for yourself, or with someone you care for.</p>
+      </div>
+      <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {adultServices.map((s) => (
+          <li key={s.slug}>
+            <a href={`#/services/${s.slug}`} className="bubble group flex h-full flex-col bg-white p-8">
+              <h3 className="text-2xl font-bold group-hover:underline">{s.title}</h3>
+              <p className="mt-3 mb-6 text-[17px]">{s.short}</p>
+              <ArrowRight className="mt-auto text-brand transition-transform group-hover:translate-x-1.5" size={26} />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <a href="#book" className="rounded-full bg-brand px-8 py-4 text-lg font-bold text-white hover:bg-brand-hover">Book an Adult Consultation</a>
+        <p className="max-w-[36em] font-semibold text-brand">Sudden trouble speaking can be a sign of a stroke. Go to the nearest hospital straight away.</p>
+      </div>
+    </Section>
   )
 }
 
@@ -233,6 +263,11 @@ export default function Home() {
         <Path photo="kitchen" focus="object-[24%_center]" className="bg-blush" href="#/services/behavioural-therapy" quote="“I don’t know what is behind this behaviour.”" text="Meltdowns, routines and big reactions usually have a reason. We look for it together, then teach an easier way." cta="Behavioural Therapy" />
       </section>
 
+      <a href="#adults" className="group flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-brand px-4 py-6 text-center text-lg text-white hover:bg-brand-hover md:text-xl">
+        Looking for yourself or an adult in your family?
+        <span className="inline-flex items-center gap-2 font-bold underline decoration-2 underline-offset-[6px]">Adult Consultation<ArrowRight size={20} className="transition-transform group-hover:translate-x-1" /></span>
+      </a>
+
       <Section id="about">
         <div className={`grid gap-12 lg:gap-20 ${me.aboutPhoto ? 'items-start lg:grid-cols-[.9fr_1fr]' : 'lg:grid-cols-[1.1fr_1fr]'}`}>
           {me.aboutPhoto && <Photo src={me.aboutPhoto} alt={`Portrait of ${me.name}`} className="bubble aspect-[4/5] w-full lg:sticky lg:top-28" />}
@@ -260,11 +295,11 @@ export default function Home() {
       <Section id="services" className="bg-mist">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <h2>How I Can Help</h2>
+            <h2>How I Can Help Children</h2>
             <p className="mt-5 text-lg">Each page lists the signs to look for and what therapy involves.</p>
           </div>
           <ul className="border-t border-line">
-            {services.map((s) => (
+            {childServices.map((s) => (
               <li key={s.slug} className="border-b border-line">
                 <a href={`#/services/${s.slug}`} className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1.5 py-6 md:px-3">
                   <h3 className="text-2xl font-bold group-hover:underline md:text-[28px]">{s.title}</h3>
@@ -276,6 +311,8 @@ export default function Home() {
           </ul>
         </div>
       </Section>
+
+      <Adults />
 
       <Section>
         <h2 className="max-w-[14em]">Your First Visit Is a Conversation, Not a Test</h2>
@@ -322,7 +359,7 @@ export default function Home() {
 
       <Section id="faq" className="bg-mist">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
-          <h2>Questions Parents Ask</h2>
+          <h2>Common Questions</h2>
           <div className="border-t border-line">
             {faqs.map(([q, a]) => (
               <details key={q} className="group border-b border-line">

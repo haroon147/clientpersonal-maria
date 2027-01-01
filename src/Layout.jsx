@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ChevronDown, Menu, MessageCircle, Phone, Search, X } from 'lucide-react'
-import { articles, hours, isSet, me, services } from './content.js'
+import { adultServices, articles, childServices, hours, isSet, me, services } from './content.js'
 import { Logo, SocialLinks, phoneLabel, telHref, waHref } from './ui.jsx'
 
 const nav = [
@@ -12,6 +12,8 @@ const nav = [
   ['Articles', '#blog'],
   ['Questions', '#faq'],
 ]
+
+const serviceGroups = [['For Children', childServices], ['For Adults', adultServices]]
 
 function ServicesMenu() {
   const [open, setOpen] = useState(false)
@@ -27,13 +29,18 @@ function ServicesMenu() {
         Services <ChevronDown size={16} />
       </button>
       {open && (
-        <ul className="absolute top-full left-0 w-72 rounded-2xl border border-line bg-white p-2 shadow-card">
-          {services.map((s) => (
-            <li key={s.slug}>
-              <a href={`#/services/${s.slug}`} onClick={() => setOpen(false)} className="block rounded-[10px] px-3 py-2 text-[15px] hover:bg-tint">{s.title}</a>
-            </li>
+        <div className="absolute top-full left-0 grid w-[600px] grid-cols-2 gap-2 rounded-2xl border border-line bg-white p-4 shadow-card">
+          {serviceGroups.map(([title, list]) => (
+            <div key={title}>
+              <p className="px-3 pt-1 pb-2 font-bold">{title}</p>
+              <ul>
+                {list.map((s) => (
+                  <li key={s.slug}><a href={`#/services/${s.slug}`} onClick={() => setOpen(false)} className="block rounded-[10px] px-3 py-2 text-[15px] hover:bg-tint">{s.title}</a></li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   )
@@ -111,7 +118,12 @@ function Header() {
             : (
               <details key={label} className="group border-b border-tint py-3">
                 <summary className="flex cursor-pointer list-none items-center justify-between">{label}<ChevronDown size={18} className="group-open:rotate-180" /></summary>
-                <div className="pt-2">{services.map((s) => <a key={s.slug} href={`#/services/${s.slug}`} className="block rounded-[10px] px-3 py-2 text-base hover:bg-tint">{s.title}</a>)}</div>
+                <div className="pt-2">{serviceGroups.map(([title, list]) => (
+                  <div key={title} className="pb-2">
+                    <p className="px-3 pt-2 text-base font-bold">{title}</p>
+                    {list.map((s) => <a key={s.slug} href={`#/services/${s.slug}`} className="block rounded-[10px] px-3 py-2 text-base hover:bg-tint">{s.title}</a>)}
+                  </div>
+                ))}</div>
               </details>
             ))}
           <a href="#book" className="mt-6 block rounded-full bg-accent py-3 text-center font-bold text-brand">Book a Visit</a>
@@ -129,7 +141,7 @@ const FootHead = (p) => <h3 className="mb-[18px] text-[13px] font-bold tracking-
 function Footer() {
   return (
     <footer className="on-dark bg-brand-hover text-[15px]">
-      <div className="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-5">
         <div>
           <Logo light />
           <p className="mt-5">{me.fullName}<br />{me.title} in {me.city}</p>
@@ -143,10 +155,12 @@ function Footer() {
           <p>In clinic in {me.city}, and online across {me.country} and abroad.</p>
           <SocialLinks className="mt-6" />
         </div>
-        <div>
-          <FootHead>Services</FootHead>
-          <ul className="space-y-2.5">{services.map((s) => <li key={s.slug}><a className="hover:underline" href={`#/services/${s.slug}`}>{s.title}</a></li>)}</ul>
-        </div>
+        {serviceGroups.map(([title, list]) => (
+          <div key={title}>
+            <FootHead>{title}</FootHead>
+            <ul className="space-y-2.5">{list.map((s) => <li key={s.slug}><a className="hover:underline" href={`#/services/${s.slug}`}>{s.title}</a></li>)}</ul>
+          </div>
+        ))}
         <div>
           <FootHead>Find Your Way</FootHead>
           <ul className="space-y-2.5">
